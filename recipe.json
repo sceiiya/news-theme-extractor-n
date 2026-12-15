@@ -1,0 +1,8 @@
+{
+  "name": "Harbor Dispatch",
+  "header": "reuters-v2",
+  "home": [["wire-lead"], ["wire-grid", "More top stories"], ["wire-focus", "In focus"], ["wire-columns", "Around the region"], ["wire-analysis", "Analysis"]],
+  "section": [["wire-lead"], ["wire-columns"], ["wire-rows"]],
+  "measure": 800,
+  "action": ""
+}

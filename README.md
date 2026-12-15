@@ -1,0 +1,36 @@
+# Templater
+
+Turn a news website URL, screenshots or both into an editable Studio V6 theme. You can try **harbor-dispatch.v6.json** directly in Templates → Import theme. It uses the site's own publishing data.
+
+[Download the skill ZIP](https://github.com/sceiiya/news-theme-extractor-n/releases/latest/download/news-theme-extractor-n.zip) · [Download an example theme](https://github.com/sceiiya/news-theme-extractor-n/releases/latest/download/harbor-dispatch.v6.json) · [Read the skill](SKILL.md)
+
+## Install with an AI assistant
+
+> Install the news-theme-extractor-n skill (Templater) from https://github.com/sceiiya/news-theme-extractor-n in my personal skills. Review the files first. Keep SKILL.md, build_theme.py, recipe.json and harbor-dispatch.v6.json together in news-theme-extractor-n. If you cannot install skills here, use the instructions for this conversation and tell me how to save them. Whenever I send V6 and a URL or screenshots, return the finished theme as a downloadable .v6.json attachment.
+
+Use a chat with file generation enabled for a direct download. A repository link alone cannot enable tools or persistent installation in every AI.
+
+## Try it
+
+> V6 https://example.org/ — name it Harbor Dispatch V2. Use these screenshots for desktop and mobile. Check an article and a section too. Give me the downloadable Studio V6 .v6.json and tell me which views you inferred.
+
+Replace the URL with the publication you want. A single homepage URL is enough to start. Attach full-page screenshots for blocked references or important details. Avoid personal data and use materials you have permission to share.
+
+## Setup
+
+Download the skill ZIP and extract the **news-theme-extractor-n** folder. Review the files first.
+
+- **ChatGPT** — Where Skills is enabled, use Skills → Add → Upload from your computer with the skill package in the format your workspace accepts. Alternatively, paste SKILL.md into a conversation and attach the sample theme and recipe. Include build_theme.py if your environment supports Python. [OpenAI skills guide](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
+- **Gemini** — Create a Gem named Templater. Paste the body of SKILL.md into Instructions. Add the example JSON and recipe as knowledge if supported. Save the Gem. You can also paste the instructions in a chat. [Google Gem guide](https://support.google.com/gemini/answer/15235603?hl=en)
+- **Agents that discover SKILL.md** — Place the renamed folder in your agent's configured skills directory and reload. Ask for V6 followed by the link.
+- **Without an AI runtime** — Edit a copy of recipe.json, then run the command below inside the extracted folder with Python 3.8 or newer. The builder works offline. The AI or a person analyzes the reference and chooses the recipe.
+
+```sh
+python3 build_theme.py recipe.json my-theme.v6.json
+```
+
+## Import
+
+Choose Templates → Import theme → Import V6 layout JSON. Select the **.v6.json** file, review the result and choose Save as new theme. Keep the original as a separate version. Assign the design separately when ready. The ZIP and recipe are setup files.
+
+The included generator uses three header families and 23 native story layouts. It creates home, article, section, tag, shared page, missing page, contents and sitemap layouts. It requires a Studio runtime with the Reuters V2, CNN and NBC News presets. It cannot guarantee an exact match or add custom renderers. Test responsiveness and check the output before publishing. The example uses no external assets, tokens or embedded scripts.

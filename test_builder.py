@@ -1,0 +1,34 @@
+import json
+import unittest
+from pathlib import Path
+
+from build_theme import build
+
+ROOT = Path(__file__).parent
+RECIPE = json.loads((ROOT / "recipe.json").read_text(encoding="utf-8"))
+
+
+class ThemeTests(unittest.TestCase):
+    def test_example(self):
+        doc = build(RECIPE)
+        self.assertEqual(doc, json.loads((ROOT / "harbor-dispatch.v6.json").read_text(encoding="utf-8")))
+        self.assertEqual(doc["version"], 1)
+        self.assertEqual(set(doc["layouts"]), {"home", "article", "section", "page", "tag", "missing", "sitemap", "toc"})
+
+    def test_offsets_and_headers(self):
+        for header in ("cnn", "nbc-news", "reuters-v2"):
+            doc = build(dict(RECIPE, header=header))
+            for key, layout in doc["layouts"].items():
+                self.assertEqual(key, layout["kind"])
+                zones = layout["content"][0]["zones"]
+                self.assertEqual(header, zones["header"][0]["props"]["variant"])
+                if key in ("home", "section"):
+                    start = 0
+                    for item in zones["body"]:
+                        self.assertEqual(item["props"]["start"], str(start))
+                        start += int(item["props"]["count"])
+
+    def test_invalid_rows(self):
+        for rows in ([], [["unknown"]], [["grid", "", 0]], [["list", "", True]], [["wire-rows"]] * 6):
+            with self.assertRaises(ValueError):
+                build(dict(RECIPE, home=rows))

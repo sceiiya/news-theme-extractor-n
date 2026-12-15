@@ -1,0 +1,588 @@
+{
+  "version": 1,
+  "layouts": {
+    "home": {
+      "id": "studio-harbor-dispatch-home",
+      "name": "Harbor Dispatch",
+      "scope": "page",
+      "kind": "home",
+      "locked": false,
+      "permanent": false,
+      "detached": true,
+      "studio_copy": true,
+      "content": [
+        {
+          "type": "PageFrame",
+          "props": {
+            "id": "harbor-dispatch-home-1",
+            "frame": "beams",
+            "story_budget": "24"
+          },
+          "zones": {
+            "header": [
+              {
+                "type": "Header",
+                "props": {
+                  "id": "harbor-dispatch-home-2",
+                  "variant": "reuters-v2",
+                  "logo": "left",
+                  "text": "Site title",
+                  "title_place": "with-logo",
+                  "button": "button-wire"
+                }
+              }
+            ],
+            "footer": [
+              {
+                "type": "Footer",
+                "props": {
+                  "id": "harbor-dispatch-home-3",
+                  "text": "Footer",
+                  "letterbox": "letterbox-wire"
+                }
+              }
+            ],
+            "body": [
+              {
+                "type": "StoryList",
+                "props": {
+                  "id": "harbor-dispatch-home-4",
+                  "layout": "wire-lead",
+                  "count": "4",
+                  "start": "0",
+                  "sort": "newest",
+                  "meta": "date-views",
+                  "heading": "",
+                  "read-more-enabled": "0"
+                }
+              },
+              {
+                "type": "StoryList",
+                "props": {
+                  "id": "harbor-dispatch-home-5",
+                  "layout": "wire-grid",
+                  "count": "4",
+                  "start": "4",
+                  "sort": "newest",
+                  "meta": "date-views",
+                  "heading": "More top stories",
+                  "read-more-enabled": "0"
+                }
+              },
+              {
+                "type": "StoryList",
+                "props": {
+                  "id": "harbor-dispatch-home-6",
+                  "layout": "wire-focus",
+                  "count": "5",
+                  "start": "8",
+                  "sort": "newest",
+                  "meta": "date-views",
+                  "heading": "In focus",
+                  "read-more-enabled": "0"
+                }
+              },
+              {
+                "type": "StoryList",
+                "props": {
+                  "id": "harbor-dispatch-home-7",
+                  "layout": "wire-columns",
+                  "count": "8",
+                  "start": "13",
+                  "sort": "newest",
+                  "meta": "date-views",
+                  "heading": "Around the region",
+                  "read-more-enabled": "0"
+                }
+              },
+              {
+                "type": "StoryList",
+                "props": {
+                  "id": "harbor-dispatch-home-8",
+                  "layout": "wire-analysis",
+                  "count": "3",
+                  "start": "21",
+                  "sort": "newest",
+                  "meta": "date-views",
+                  "heading": "Analysis",
+                  "read-more-enabled": "0"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "article": {
+      "id": "studio-harbor-dispatch-article",
+      "name": "Harbor Dispatch",
+      "scope": "page",
+      "kind": "article",
+      "locked": false,
+      "permanent": false,
+      "detached": true,
+      "studio_copy": true,
+      "content": [
+        {
+          "type": "PageFrame",
+          "props": {
+            "id": "harbor-dispatch-article-1",
+            "frame": "beams"
+          },
+          "zones": {
+            "header": [
+              {
+                "type": "Header",
+                "props": {
+                  "id": "harbor-dispatch-article-2",
+                  "variant": "reuters-v2",
+                  "logo": "left",
+                  "text": "Site title",
+                  "title_place": "with-logo",
+                  "button": "button-wire"
+                }
+              }
+            ],
+            "footer": [
+              {
+                "type": "Footer",
+                "props": {
+                  "id": "harbor-dispatch-article-3",
+                  "text": "Footer",
+                  "letterbox": "letterbox-wire"
+                }
+              }
+            ],
+            "after-main": [
+              {
+                "type": "ReaderComments",
+                "props": {
+                  "id": "harbor-dispatch-article-11",
+                  "component": "comments-ruled"
+                }
+              }
+            ],
+            "body": [
+              {
+                "type": "Container",
+                "props": {
+                  "id": "harbor-dispatch-article-4",
+                  "measure": "800"
+                },
+                "zones": {
+                  "content": [
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-article-5",
+                        "bind": "title",
+                        "tag": "h1"
+                      }
+                    },
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-article-6",
+                        "bind": "excerpt",
+                        "tag": "p"
+                      }
+                    },
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-article-7",
+                        "bind": "author",
+                        "tag": "p"
+                      }
+                    },
+                    {
+                      "type": "FeaturedImage",
+                      "props": {
+                        "id": "harbor-dispatch-article-8"
+                      }
+                    },
+                    {
+                      "type": "ArticleBody",
+                      "props": {
+                        "id": "harbor-dispatch-article-9"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "ArticleShare",
+                "props": {
+                  "id": "harbor-dispatch-article-10"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "section": {
+      "id": "studio-harbor-dispatch-section",
+      "name": "Harbor Dispatch",
+      "scope": "page",
+      "kind": "section",
+      "locked": false,
+      "permanent": false,
+      "detached": true,
+      "studio_copy": true,
+      "content": [
+        {
+          "type": "PageFrame",
+          "props": {
+            "id": "harbor-dispatch-section-1",
+            "frame": "beams"
+          },
+          "zones": {
+            "header": [
+              {
+                "type": "Header",
+                "props": {
+                  "id": "harbor-dispatch-section-2",
+                  "variant": "reuters-v2",
+                  "logo": "left",
+                  "text": "Site title",
+                  "title_place": "with-logo",
+                  "button": "button-wire"
+                }
+              }
+            ],
+            "footer": [
+              {
+                "type": "Footer",
+                "props": {
+                  "id": "harbor-dispatch-section-3",
+                  "text": "Footer",
+                  "letterbox": "letterbox-wire"
+                }
+              }
+            ],
+            "body": [
+              {
+                "type": "StoryList",
+                "props": {
+                  "id": "harbor-dispatch-section-4",
+                  "layout": "wire-lead",
+                  "count": "4",
+                  "start": "0",
+                  "sort": "newest",
+                  "meta": "date-views",
+                  "heading": "",
+                  "read-more-enabled": "0"
+                }
+              },
+              {
+                "type": "StoryList",
+                "props": {
+                  "id": "harbor-dispatch-section-5",
+                  "layout": "wire-columns",
+                  "count": "8",
+                  "start": "4",
+                  "sort": "newest",
+                  "meta": "date-views",
+                  "heading": "",
+                  "read-more-enabled": "0"
+                }
+              },
+              {
+                "type": "StoryList",
+                "props": {
+                  "id": "harbor-dispatch-section-6",
+                  "layout": "wire-rows",
+                  "count": "12",
+                  "start": "12",
+                  "sort": "newest",
+                  "meta": "date-views",
+                  "heading": "",
+                  "read-more-enabled": "0"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "tag": {
+      "id": "studio-harbor-dispatch-tag",
+      "name": "Harbor Dispatch",
+      "scope": "page",
+      "kind": "tag",
+      "locked": false,
+      "permanent": false,
+      "detached": true,
+      "studio_copy": true,
+      "content": [
+        {
+          "type": "PageFrame",
+          "props": {
+            "id": "harbor-dispatch-tag-1",
+            "frame": "beams"
+          },
+          "zones": {
+            "header": [
+              {
+                "type": "Header",
+                "props": {
+                  "id": "harbor-dispatch-tag-2",
+                  "variant": "reuters-v2",
+                  "logo": "left",
+                  "text": "Site title",
+                  "title_place": "with-logo",
+                  "button": "button-wire"
+                }
+              }
+            ],
+            "footer": [
+              {
+                "type": "Footer",
+                "props": {
+                  "id": "harbor-dispatch-tag-3",
+                  "text": "Footer",
+                  "letterbox": "letterbox-wire"
+                }
+              }
+            ],
+            "body": [
+              {
+                "type": "StoryList",
+                "props": {
+                  "id": "harbor-dispatch-tag-4",
+                  "layout": "list",
+                  "count": "8",
+                  "start": "0",
+                  "sort": "newest",
+                  "meta": "date-views",
+                  "heading": "",
+                  "read-more-enabled": "0"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "page": {
+      "id": "studio-harbor-dispatch-page",
+      "name": "Harbor Dispatch",
+      "scope": "page",
+      "kind": "page",
+      "locked": false,
+      "permanent": false,
+      "detached": true,
+      "studio_copy": true,
+      "content": [
+        {
+          "type": "PageFrame",
+          "props": {
+            "id": "harbor-dispatch-page-1",
+            "frame": "beams"
+          },
+          "zones": {
+            "header": [
+              {
+                "type": "Header",
+                "props": {
+                  "id": "harbor-dispatch-page-2",
+                  "variant": "reuters-v2",
+                  "logo": "left",
+                  "text": "Site title",
+                  "title_place": "with-logo",
+                  "button": "button-wire"
+                }
+              }
+            ],
+            "footer": [
+              {
+                "type": "Footer",
+                "props": {
+                  "id": "harbor-dispatch-page-3",
+                  "text": "Footer",
+                  "letterbox": "letterbox-wire"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "missing": {
+      "id": "studio-harbor-dispatch-missing",
+      "name": "Harbor Dispatch",
+      "scope": "page",
+      "kind": "missing",
+      "locked": false,
+      "permanent": false,
+      "detached": true,
+      "studio_copy": true,
+      "content": [
+        {
+          "type": "PageFrame",
+          "props": {
+            "id": "harbor-dispatch-missing-1",
+            "frame": "beams"
+          },
+          "zones": {
+            "header": [
+              {
+                "type": "Header",
+                "props": {
+                  "id": "harbor-dispatch-missing-2",
+                  "variant": "reuters-v2",
+                  "logo": "left",
+                  "text": "Site title",
+                  "title_place": "with-logo",
+                  "button": "button-wire"
+                }
+              }
+            ],
+            "footer": [
+              {
+                "type": "Footer",
+                "props": {
+                  "id": "harbor-dispatch-missing-3",
+                  "text": "Footer",
+                  "letterbox": "letterbox-wire"
+                }
+              }
+            ],
+            "body": [
+              {
+                "type": "BoundText",
+                "props": {
+                  "id": "harbor-dispatch-missing-4",
+                  "bind": "none",
+                  "tag": "h1",
+                  "text": "Page not found"
+                }
+              },
+              {
+                "type": "BoundText",
+                "props": {
+                  "id": "harbor-dispatch-missing-5",
+                  "bind": "none",
+                  "tag": "a",
+                  "href": "/",
+                  "text": "Home"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "toc": {
+      "id": "studio-harbor-dispatch-toc",
+      "name": "Harbor Dispatch",
+      "scope": "page",
+      "kind": "toc",
+      "locked": false,
+      "permanent": false,
+      "detached": true,
+      "studio_copy": true,
+      "content": [
+        {
+          "type": "PageFrame",
+          "props": {
+            "id": "harbor-dispatch-toc-1",
+            "frame": "beams"
+          },
+          "zones": {
+            "header": [
+              {
+                "type": "Header",
+                "props": {
+                  "id": "harbor-dispatch-toc-2",
+                  "variant": "reuters-v2",
+                  "logo": "left",
+                  "text": "Site title",
+                  "title_place": "with-logo",
+                  "button": "button-wire"
+                }
+              }
+            ],
+            "footer": [
+              {
+                "type": "Footer",
+                "props": {
+                  "id": "harbor-dispatch-toc-3",
+                  "text": "Footer",
+                  "letterbox": "letterbox-wire"
+                }
+              }
+            ],
+            "body": [
+              {
+                "type": "BoundText",
+                "props": {
+                  "id": "harbor-dispatch-toc-4",
+                  "bind": "none",
+                  "tag": "h1",
+                  "text": "Contents"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "sitemap": {
+      "id": "studio-harbor-dispatch-sitemap",
+      "name": "Harbor Dispatch",
+      "scope": "page",
+      "kind": "sitemap",
+      "locked": false,
+      "permanent": false,
+      "detached": true,
+      "studio_copy": true,
+      "content": [
+        {
+          "type": "PageFrame",
+          "props": {
+            "id": "harbor-dispatch-sitemap-1",
+            "frame": "beams"
+          },
+          "zones": {
+            "header": [
+              {
+                "type": "Header",
+                "props": {
+                  "id": "harbor-dispatch-sitemap-2",
+                  "variant": "reuters-v2",
+                  "logo": "left",
+                  "text": "Site title",
+                  "title_place": "with-logo",
+                  "button": "button-wire"
+                }
+              }
+            ],
+            "footer": [
+              {
+                "type": "Footer",
+                "props": {
+                  "id": "harbor-dispatch-sitemap-3",
+                  "text": "Footer",
+                  "letterbox": "letterbox-wire"
+                }
+              }
+            ],
+            "body": [
+              {
+                "type": "BoundText",
+                "props": {
+                  "id": "harbor-dispatch-sitemap-4",
+                  "bind": "none",
+                  "tag": "h1",
+                  "text": "Sitemap"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
