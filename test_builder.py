@@ -32,3 +32,11 @@ class ThemeTests(unittest.TestCase):
         for rows in ([], [["unknown"]], [["grid", "", 0]], [["list", "", True]], [["wire-rows"]] * 6):
             with self.assertRaises(ValueError):
                 build(dict(RECIPE, home=rows))
+
+    def test_editable_masthead(self):
+        settings = {"show-top-bar": "1", "date-position": "right", "studio-mobile-part-drawer-background-color": "#114455"}
+        for layout in build(dict(RECIPE, masthead=settings))["layouts"].values():
+            header = layout["content"][0]["zones"]["header"][0]
+            self.assertTrue(settings.items() <= header["props"].items())
+        with self.assertRaises(ValueError):
+            build(dict(RECIPE, masthead={"share-id": "private"}))

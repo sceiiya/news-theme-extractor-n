@@ -27,6 +27,12 @@ Use the bundled recipe.json as an example. Change the header family and the orde
 
 Use an integer measure of 520–1100 for the article column. An empty action hides extra buttons. Use a short label if requested. The header and footer are shared visually across all pages. Use only supported presets. A new renderer, exact custom typography, a live market feed or bespoke interactive behavior may need additional Studio development.
 
+## Editable components
+
+Use automatic lists with string properties `story-flow` set to `auto` and `story-source` set to `all`. Set a count per list. The builder includes legacy offsets for older readers. Keep header, footer and Letterbox defaults shared within the theme. Make custom components from Container or Columns with nested content and unique local IDs. Never include private library identifiers, global links or publication commands in a portable theme.
+
+The optional `masthead` object accepts `show-top-bar` and `show-search` as "1" or "0", `utility-label`, and `date-position`, `domain-position` and `label-position` as left, center, right or hidden. Use left or right for `menu-position`, `search-position` and `actions-position`. Leave positions unset to keep the native layout. Use six-digit hex values for `studio-background-color`, `studio-part-mastnav-color`, `studio-part-drawer-background-color` and similar colour controls. Insert mobile- or tablet- after studio- for narrow screens. Check for overlap with a wide logo at 320 and 390 px.
+
 ## Produce the file
 
 With Python 3.8+ available, write a fresh recipe and run the bundled tool in its folder.
@@ -40,7 +46,7 @@ The tool reads a local recipe and creates a new file. It has no network dependen
 If only this instruction text is available, use this minimal import example as a last resort. Replace the home name, identifiers and groups. Clearly label a partial import because Studio retains other current pages.
 
 ```json
-{"version":1,"layouts":{"home":{"id":"studio-harbor-home","name":"Harbor","kind":"home","scope":"page","locked":false,"permanent":false,"studio_copy":true,"detached":true,"content":[{"type":"PageFrame","props":{"id":"home-frame","frame":"beams","story_budget":"4"},"zones":{"header":[{"type":"Header","props":{"id":"home-header","variant":"reuters-v2","text":"Site title","logo":"left"}}],"body":[{"type":"StoryList","props":{"id":"home-lead","layout":"wire-lead","start":"0","count":"4","read-more-enabled":"0"}}],"footer":[{"type":"Footer","props":{"id":"home-footer","text":"Footer"}}]}}]}}}
+{"version":1,"layouts":{"home":{"id":"studio-harbor-home","name":"Harbor","kind":"home","scope":"page","locked":false,"permanent":false,"studio_copy":true,"detached":true,"content":[{"type":"PageFrame","props":{"id":"home-frame","frame":"beams","story_budget":"4"},"zones":{"header":[{"type":"Header","props":{"id":"home-header","variant":"reuters-v2","text":"Site title","logo":"left"}}],"body":[{"type":"StoryList","props":{"id":"home-lead","layout":"wire-lead","start":"0","story-flow":"auto","story-source":"all","count":"4","read-more-enabled":"0"}}],"footer":[{"type":"Footer","props":{"id":"home-footer","text":"Footer"}}]}}]}}}
 ```
 
 ## Required download handoff

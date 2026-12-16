@@ -20,13 +20,29 @@ def require(condition, message):
 
 
 def build(recipe):
-    require(isinstance(recipe, dict) and set(recipe) <= {"name", "header", "home", "section", "action", "measure"}, "Unknown recipe fields")
+    require(isinstance(recipe, dict) and set(recipe) <= {"name", "header", "home", "section", "action", "measure", "masthead"}, "Unknown recipe fields")
     name = recipe.get("name")
     require(isinstance(name, str) and 0 < len(name.strip()) <= 80, "Use a design name of 1 to 80 characters")
     slug = re.sub("[^a-z0-9]+", "-", name.lower()).strip("-")[:40] or "publication"
     variant = recipe.get("header")
     require(variant in FAMILIES, "Choose cnn, reuters-v2 or nbc-news")
     family = FAMILIES[variant]
+    masthead = recipe.get("masthead", {})
+    require(isinstance(masthead, dict), "Use an object for masthead settings")
+    for key, value in masthead.items():
+        require(isinstance(value, str), "Use string masthead values")
+        if key in ("show-top-bar", "show-search"):
+            require(value in ("0", "1"), "Use 0 or 1 for visibility")
+        elif key == "utility-label":
+            require(len(value) <= 80, "Use a short top bar label")
+        elif key in ("date-position", "domain-position", "label-position"):
+            require(value in ("left", "center", "right", "hidden"), "Invalid top bar position")
+        elif key in ("menu-position", "search-position", "actions-position"):
+            require(value in ("left", "right"), "Invalid header position")
+        elif re.fullmatch(r"studio-(?:tablet-|mobile-)?(?:part-(?:drawer|toggle|mastnav|mastbar)-)?(?:background-)?color", key):
+            require(re.fullmatch(r"#[0-9A-Fa-f]{6}", value), "Use a six-digit hex colour")
+        else:
+            raise ValueError("Unsupported masthead option")
     action = recipe.get("action", "")
     require(isinstance(action, str) and len(action) <= 40, "Use a short button label")
     measure = recipe.get("measure", 800)
@@ -42,7 +58,7 @@ def build(recipe):
             return {"type": kind, "props": {"id": f"{prefix}-{serial}", **props}}
 
         def stories(style, count, offset, heading=""):
-            props = {"read-more-enabled": "1" if action else "0"}
+            props = {"story-flow": "auto", "story-source": "all", "read-more-enabled": "1" if action else "0"}
             if action:
                 props.update({"button": "button-" + family, "read-more-label": action})
             return node("StoryList", layout=style, count=str(count), start=str(offset),
@@ -51,7 +67,7 @@ def build(recipe):
         frame = node("PageFrame", frame="beams")
         zones = frame["zones"] = {
             "header": [node("Header", variant=variant, logo="left", text="Site title",
-                            title_place="with-logo", button="button-" + family)],
+                            title_place="with-logo", button="button-" + family, **masthead)],
             "footer": [node("Footer", text="Footer", letterbox="letterbox-" + family)],
         }
         body = []
