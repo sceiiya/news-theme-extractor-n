@@ -20,7 +20,7 @@ def require(condition, message):
 
 
 def build(recipe):
-    require(isinstance(recipe, dict) and set(recipe) <= {"name", "header", "home", "section", "action", "measure", "masthead"}, "Unknown recipe fields")
+    require(isinstance(recipe, dict) and set(recipe) <= {"name", "header", "home", "section", "action", "measure", "masthead", "article_fields", "article_spacing", "footer", "footer_only", "article_elements"}, "Unknown recipe fields")
     name = recipe.get("name")
     require(isinstance(name, str) and 0 < len(name.strip()) <= 80, "Use a design name of 1 to 80 characters")
     slug = re.sub("[^a-z0-9]+", "-", name.lower()).strip("-")[:40] or "publication"
@@ -47,6 +47,22 @@ def build(recipe):
     require(isinstance(action, str) and len(action) <= 40, "Use a short button label")
     measure = recipe.get("measure", 800)
     require(type(measure) is int and 520 <= measure <= 1100, "Invalid article width")
+    allowed = set("title description author byline date updated created publisher categories image content tags share note corrections keywords views reading featured slug url status seotitle seodescription contents".split())
+    fields = recipe.get("article_fields", ["content", "share"])
+    require(isinstance(fields, list) and all(isinstance(k, str) and k in allowed for k in fields)
+            and len(fields) == len(set(fields)), "Invalid or duplicate article fields")
+    article = {"article-width": str(measure), "article-content": "body", "article-fields": ",".join(fields) or "empty"}
+    spacing = recipe.get("article_spacing", {})
+    require(isinstance(spacing, dict), "Invalid article spacing")
+    for key, value in spacing.items():
+        require(re.fullmatch(r"(?:(?:tablet|mobile)-)?(?:margin|padding)-(?:inline|block)", key)
+                and type(value) is int and 0 <= value <= 120, "Invalid article spacing")
+        article["article-" + key] = str(value)
+    footer = recipe.get("footer", [])
+    elements = recipe.get("article_elements", [])
+    require(isinstance(elements, list) and isinstance(footer, list) and type(recipe.get("footer_only", False)) is bool,
+            "Supply lists of editable elements")
+    require(footer or not recipe.get("footer_only"), "Supply custom footer elements first")
     layouts = {}
     for slot in ("home", "article", "section", "tag", "page", "missing", "toc", "sitemap"):
         prefix = slug + "-" + slot
@@ -70,6 +86,34 @@ def build(recipe):
                             title_place="with-logo", button="button-" + family, **masthead)],
             "footer": [node("Footer", text="Footer", letterbox="letterbox-" + family)],
         }
+        def element(item, sources, binding):
+            require(isinstance(item, dict) and set(item) <= {"tag", "source", "text", "href", "button", "mailbox"}, "Invalid element")
+            tag, source = item.get("tag", "p"), item.get("source", "")
+            require(tag in ("h1", "h2", "h3", "p", "a", "strong", "span", "blockquote"), "Invalid element tag")
+            require(isinstance(source, str) and (not source or source in sources), "Invalid data source")
+            text = item.get("text", "")
+            require(isinstance(text, str) and (source or text.strip()), "Choose a field or label")
+            props = dict(tag=tag, bind=binding + source if source else "none", text=text)
+            if source == "email":
+                role = item.get("mailbox", "press")
+                require(role in ("admin", "press", "partnerships"), "Invalid mailbox")
+                props["mailbox"] = role
+            if "href" in item:
+                href = item["href"]
+                require(tag == "a" and isinstance(href, str) and re.fullmatch(r"(?:/(?!/)|https://[a-zA-Z0-9.-]+(?:/|$))[^\s]*", href)
+                        and not any(c in href for c in ('\\', ' ', '<', '>', '"')) and not any(c.isspace() for c in href), "Invalid link")
+                props["href"] = href
+            if item.get("button"):
+                require(tag == "a", "Use a link for a button")
+                props.update({"studio-display":"inline-block", "studio-padding":"12", "studio-border-radius":"8",
+                              "studio-color":"#ffffff", "studio-background-color":"#1855c5"})
+            return node("BoundText", **props)
+
+        if footer:
+            foot = zones["footer"][0]
+            foot["zones"] = {"after": [element(item, {"name","domain","url","description","language","newsletter","email"}, "public-") for item in footer]}
+            if recipe.get("footer_only"):
+                foot["props"]["mantle-mode"] = "custom-only"
         body = []
         if slot in ("home", "section"):
             rows = recipe.get(slot)
@@ -86,11 +130,8 @@ def build(recipe):
             if slot == "home":
                 frame["props"]["story_budget"] = str(offset)
         elif slot == "article":
-            column = node("Container", measure=str(measure))
-            column["zones"] = {"content": [
-                node("BoundText", bind="title", tag="h1"), node("BoundText", bind="excerpt", tag="p"),
-                node("BoundText", bind="author", tag="p"), node("FeaturedImage"), node("ArticleBody")]}
-            body = [column, node("ArticleShare")]
+            body = [element(item, allowed, "article-") for item in elements]
+            body.append(node("ArticleBody", **article))
             zones["after-main"] = [node("ReaderComments", component="comments-ruled")]
         elif slot == "tag":
             body = [stories("list", 8, 0)]

@@ -40,3 +40,16 @@ class ThemeTests(unittest.TestCase):
             self.assertTrue(settings.items() <= header["props"].items())
         with self.assertRaises(ValueError):
             build(dict(RECIPE, masthead={"share-id": "private"}))
+
+    def test_article_and_footer(self):
+        book = build(dict(RECIPE, article_elements=[{"tag":"h2","source":"title"}], footer_only=True))
+        zones = book["layouts"]["article"]["content"][0]["zones"]
+        self.assertEqual(zones["body"][0]["props"]["bind"], "article-title")
+        self.assertEqual(zones["body"][1]["props"]["article-mobile-padding-inline"], "12")
+        self.assertEqual(zones["body"][1]["props"]["article-fields"], "content,share")
+        self.assertEqual(zones["footer"][0]["zones"]["after"][1]["props"]["bind"], "public-email")
+        for invalid in [dict(footer=[{"source":"secret"}]),dict(article_fields=["content","content"]),
+                        dict(footer=[{"tag":"a","text":"Bad","href":"javascript:alert(1)"}]),
+                        dict(article_spacing={"mobile-padding-inline":-1})]:
+            with self.assertRaises(ValueError):
+                build(dict(RECIPE, **invalid))

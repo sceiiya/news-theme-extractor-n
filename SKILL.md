@@ -33,6 +33,16 @@ Use automatic lists with string properties `story-flow` set to `auto` and `story
 
 The optional `masthead` object accepts `show-top-bar` and `show-search` as "1" or "0", `utility-label`, and `date-position`, `domain-position` and `label-position` as left, center, right or hidden. Use left or right for `menu-position`, `search-position` and `actions-position`. Leave positions unset to keep the native layout. Use six-digit hex values for `studio-background-color`, `studio-part-mastnav-color`, `studio-part-drawer-background-color` and similar colour controls. Insert mobile- or tablet- after studio- for narrow screens. Check for overlap with a wide logo at 320 and 390 px.
 
+## Dynamic articles and footer composition
+
+Default to `article_fields` of `["content","share"]`. Preserve the editor's own title and images inside content. Add generated fields only when needed. Available keys are title, description, author, byline, date, updated, created, publisher, categories, image, content, tags, share, note, corrections, keywords, views, reading, featured, slug, url, status, seotitle, seodescription and contents. List order is reading order. Use `article_elements` for separate elements such as `[{"tag":"h2","source":"title"}]`. The article supplies the data. Keep each field in one place.
+
+Set `article_spacing` with padding-inline, padding-block, margin-inline or margin-block. Optional tablet- and mobile- prefixes override the base. Values are integer pixels from 0 to 120. Side values cap at 20% per side. Dynamic article Asides hide at 600 px and below. Check the body fits at 390 px.
+
+Use `footer` for ordered editable elements after the built-in layout. Set `footer_only` to true for a custom footer. Choose a source from name, domain, description, language, newsletter, url or email. For email choose a mailbox from admin, press or partnerships. Use text for a fixed label. Use tag a with a site-relative or HTTPS href for links and button true for a button. Text elements accept h1, h2, h3, p, strong, span and blockquote. Omit unavailable data.
+
+For direct layout JSON, use ArticleBody with string props article-content set to body, article-fields as comma-separated keys and article-width in pixels. Use article-mobile-padding-inline for phone padding. Use article-element-title to select a heading tag. For a separate BoundText set bind to article-title or public-name, for example. Footer accepts before and after zones and mantle-mode custom-only. Retain existing site data bindings. These additions require a Studio build supporting the new fields.
+
 ## Produce the file
 
 With Python 3.8+ available, write a fresh recipe and run the bundled tool in its folder.

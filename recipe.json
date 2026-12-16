@@ -1,8 +1,63 @@
 {
   "name": "Harbor Dispatch",
   "header": "reuters-v2",
-  "home": [["wire-lead"], ["wire-grid", "More top stories"], ["wire-focus", "In focus"], ["wire-columns", "Around the region"], ["wire-analysis", "Analysis"]],
-  "section": [["wire-lead"], ["wire-columns"], ["wire-rows"]],
+  "home": [
+    [
+      "wire-lead"
+    ],
+    [
+      "wire-grid",
+      "More top stories"
+    ],
+    [
+      "wire-focus",
+      "In focus"
+    ],
+    [
+      "wire-columns",
+      "Around the region"
+    ],
+    [
+      "wire-analysis",
+      "Analysis"
+    ]
+  ],
+  "section": [
+    [
+      "wire-lead"
+    ],
+    [
+      "wire-columns"
+    ],
+    [
+      "wire-rows"
+    ]
+  ],
   "measure": 800,
-  "action": ""
+  "action": "",
+  "article_fields": [
+    "content",
+    "share"
+  ],
+  "article_spacing": {
+    "mobile-padding-inline": 12,
+    "mobile-margin-inline": 0
+  },
+  "footer": [
+    {
+      "tag": "p",
+      "source": "description"
+    },
+    {
+      "tag": "a",
+      "source": "email",
+      "mailbox": "press"
+    },
+    {
+      "tag": "a",
+      "text": "Home",
+      "href": "/",
+      "button": true
+    }
+  ]
 }

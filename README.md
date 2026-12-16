@@ -34,3 +34,8 @@ python3 build_theme.py recipe.json my-theme.v6.json
 Choose Templates → Import theme → Import V6 layout JSON. Select the **.v6.json** file, review the result and choose Save as new theme. Keep the original as a separate version. Assign the design separately when ready. The ZIP and recipe are setup files.
 
 The included generator uses three header families and 23 native story layouts. It creates home, article, section, tag, shared page, missing page, contents and sitemap layouts. It requires a Studio runtime with the Reuters V2, CNN and NBC News presets. It cannot guarantee an exact match or add custom renderers. Test responsiveness and check the output before publishing. The example uses no external assets, tokens or embedded scripts.
+
+
+## Article and footer examples
+
+The sample shows editable article content, sharing, phone spacing and footer elements. See [Dynamic articles and footer composition](SKILL.md#dynamic-articles-and-footer-composition) for field names and the recipe format. Use a Studio V6 build with article parts and public site bindings to preview these additions.

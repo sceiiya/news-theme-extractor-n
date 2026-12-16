@@ -39,6 +39,44 @@
                   "id": "harbor-dispatch-home-3",
                   "text": "Footer",
                   "letterbox": "letterbox-wire"
+                },
+                "zones": {
+                  "after": [
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-home-4",
+                        "tag": "p",
+                        "bind": "public-description",
+                        "text": ""
+                      }
+                    },
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-home-5",
+                        "tag": "a",
+                        "bind": "public-email",
+                        "text": "",
+                        "mailbox": "press"
+                      }
+                    },
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-home-6",
+                        "tag": "a",
+                        "bind": "none",
+                        "text": "Home",
+                        "href": "/",
+                        "studio-display": "inline-block",
+                        "studio-padding": "12",
+                        "studio-border-radius": "8",
+                        "studio-color": "#ffffff",
+                        "studio-background-color": "#1855c5"
+                      }
+                    }
+                  ]
                 }
               }
             ],
@@ -46,7 +84,7 @@
               {
                 "type": "StoryList",
                 "props": {
-                  "id": "harbor-dispatch-home-4",
+                  "id": "harbor-dispatch-home-7",
                   "layout": "wire-lead",
                   "count": "4",
                   "start": "0",
@@ -61,7 +99,7 @@
               {
                 "type": "StoryList",
                 "props": {
-                  "id": "harbor-dispatch-home-5",
+                  "id": "harbor-dispatch-home-8",
                   "layout": "wire-grid",
                   "count": "4",
                   "start": "4",
@@ -76,7 +114,7 @@
               {
                 "type": "StoryList",
                 "props": {
-                  "id": "harbor-dispatch-home-6",
+                  "id": "harbor-dispatch-home-9",
                   "layout": "wire-focus",
                   "count": "5",
                   "start": "8",
@@ -91,7 +129,7 @@
               {
                 "type": "StoryList",
                 "props": {
-                  "id": "harbor-dispatch-home-7",
+                  "id": "harbor-dispatch-home-10",
                   "layout": "wire-columns",
                   "count": "8",
                   "start": "13",
@@ -106,7 +144,7 @@
               {
                 "type": "StoryList",
                 "props": {
-                  "id": "harbor-dispatch-home-8",
+                  "id": "harbor-dispatch-home-11",
                   "layout": "wire-analysis",
                   "count": "3",
                   "start": "21",
@@ -160,6 +198,44 @@
                   "id": "harbor-dispatch-article-3",
                   "text": "Footer",
                   "letterbox": "letterbox-wire"
+                },
+                "zones": {
+                  "after": [
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-article-4",
+                        "tag": "p",
+                        "bind": "public-description",
+                        "text": ""
+                      }
+                    },
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-article-5",
+                        "tag": "a",
+                        "bind": "public-email",
+                        "text": "",
+                        "mailbox": "press"
+                      }
+                    },
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-article-6",
+                        "tag": "a",
+                        "bind": "none",
+                        "text": "Home",
+                        "href": "/",
+                        "studio-display": "inline-block",
+                        "studio-padding": "12",
+                        "studio-border-radius": "8",
+                        "studio-color": "#ffffff",
+                        "studio-background-color": "#1855c5"
+                      }
+                    }
+                  ]
                 }
               }
             ],
@@ -167,63 +243,21 @@
               {
                 "type": "ReaderComments",
                 "props": {
-                  "id": "harbor-dispatch-article-11",
+                  "id": "harbor-dispatch-article-8",
                   "component": "comments-ruled"
                 }
               }
             ],
             "body": [
               {
-                "type": "Container",
+                "type": "ArticleBody",
                 "props": {
-                  "id": "harbor-dispatch-article-4",
-                  "measure": "800"
-                },
-                "zones": {
-                  "content": [
-                    {
-                      "type": "BoundText",
-                      "props": {
-                        "id": "harbor-dispatch-article-5",
-                        "bind": "title",
-                        "tag": "h1"
-                      }
-                    },
-                    {
-                      "type": "BoundText",
-                      "props": {
-                        "id": "harbor-dispatch-article-6",
-                        "bind": "excerpt",
-                        "tag": "p"
-                      }
-                    },
-                    {
-                      "type": "BoundText",
-                      "props": {
-                        "id": "harbor-dispatch-article-7",
-                        "bind": "author",
-                        "tag": "p"
-                      }
-                    },
-                    {
-                      "type": "FeaturedImage",
-                      "props": {
-                        "id": "harbor-dispatch-article-8"
-                      }
-                    },
-                    {
-                      "type": "ArticleBody",
-                      "props": {
-                        "id": "harbor-dispatch-article-9"
-                      }
-                    }
-                  ]
-                }
-              },
-              {
-                "type": "ArticleShare",
-                "props": {
-                  "id": "harbor-dispatch-article-10"
+                  "id": "harbor-dispatch-article-7",
+                  "article-width": "800",
+                  "article-content": "body",
+                  "article-fields": "content,share",
+                  "article-mobile-padding-inline": "12",
+                  "article-mobile-margin-inline": "0"
                 }
               }
             ]
@@ -268,6 +302,44 @@
                   "id": "harbor-dispatch-section-3",
                   "text": "Footer",
                   "letterbox": "letterbox-wire"
+                },
+                "zones": {
+                  "after": [
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-section-4",
+                        "tag": "p",
+                        "bind": "public-description",
+                        "text": ""
+                      }
+                    },
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-section-5",
+                        "tag": "a",
+                        "bind": "public-email",
+                        "text": "",
+                        "mailbox": "press"
+                      }
+                    },
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-section-6",
+                        "tag": "a",
+                        "bind": "none",
+                        "text": "Home",
+                        "href": "/",
+                        "studio-display": "inline-block",
+                        "studio-padding": "12",
+                        "studio-border-radius": "8",
+                        "studio-color": "#ffffff",
+                        "studio-background-color": "#1855c5"
+                      }
+                    }
+                  ]
                 }
               }
             ],
@@ -275,7 +347,7 @@
               {
                 "type": "StoryList",
                 "props": {
-                  "id": "harbor-dispatch-section-4",
+                  "id": "harbor-dispatch-section-7",
                   "layout": "wire-lead",
                   "count": "4",
                   "start": "0",
@@ -290,7 +362,7 @@
               {
                 "type": "StoryList",
                 "props": {
-                  "id": "harbor-dispatch-section-5",
+                  "id": "harbor-dispatch-section-8",
                   "layout": "wire-columns",
                   "count": "8",
                   "start": "4",
@@ -305,7 +377,7 @@
               {
                 "type": "StoryList",
                 "props": {
-                  "id": "harbor-dispatch-section-6",
+                  "id": "harbor-dispatch-section-9",
                   "layout": "wire-rows",
                   "count": "12",
                   "start": "12",
@@ -359,6 +431,44 @@
                   "id": "harbor-dispatch-tag-3",
                   "text": "Footer",
                   "letterbox": "letterbox-wire"
+                },
+                "zones": {
+                  "after": [
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-tag-4",
+                        "tag": "p",
+                        "bind": "public-description",
+                        "text": ""
+                      }
+                    },
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-tag-5",
+                        "tag": "a",
+                        "bind": "public-email",
+                        "text": "",
+                        "mailbox": "press"
+                      }
+                    },
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-tag-6",
+                        "tag": "a",
+                        "bind": "none",
+                        "text": "Home",
+                        "href": "/",
+                        "studio-display": "inline-block",
+                        "studio-padding": "12",
+                        "studio-border-radius": "8",
+                        "studio-color": "#ffffff",
+                        "studio-background-color": "#1855c5"
+                      }
+                    }
+                  ]
                 }
               }
             ],
@@ -366,7 +476,7 @@
               {
                 "type": "StoryList",
                 "props": {
-                  "id": "harbor-dispatch-tag-4",
+                  "id": "harbor-dispatch-tag-7",
                   "layout": "list",
                   "count": "8",
                   "start": "0",
@@ -420,6 +530,44 @@
                   "id": "harbor-dispatch-page-3",
                   "text": "Footer",
                   "letterbox": "letterbox-wire"
+                },
+                "zones": {
+                  "after": [
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-page-4",
+                        "tag": "p",
+                        "bind": "public-description",
+                        "text": ""
+                      }
+                    },
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-page-5",
+                        "tag": "a",
+                        "bind": "public-email",
+                        "text": "",
+                        "mailbox": "press"
+                      }
+                    },
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-page-6",
+                        "tag": "a",
+                        "bind": "none",
+                        "text": "Home",
+                        "href": "/",
+                        "studio-display": "inline-block",
+                        "studio-padding": "12",
+                        "studio-border-radius": "8",
+                        "studio-color": "#ffffff",
+                        "studio-background-color": "#1855c5"
+                      }
+                    }
+                  ]
                 }
               }
             ]
@@ -464,6 +612,44 @@
                   "id": "harbor-dispatch-missing-3",
                   "text": "Footer",
                   "letterbox": "letterbox-wire"
+                },
+                "zones": {
+                  "after": [
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-missing-4",
+                        "tag": "p",
+                        "bind": "public-description",
+                        "text": ""
+                      }
+                    },
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-missing-5",
+                        "tag": "a",
+                        "bind": "public-email",
+                        "text": "",
+                        "mailbox": "press"
+                      }
+                    },
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-missing-6",
+                        "tag": "a",
+                        "bind": "none",
+                        "text": "Home",
+                        "href": "/",
+                        "studio-display": "inline-block",
+                        "studio-padding": "12",
+                        "studio-border-radius": "8",
+                        "studio-color": "#ffffff",
+                        "studio-background-color": "#1855c5"
+                      }
+                    }
+                  ]
                 }
               }
             ],
@@ -471,7 +657,7 @@
               {
                 "type": "BoundText",
                 "props": {
-                  "id": "harbor-dispatch-missing-4",
+                  "id": "harbor-dispatch-missing-7",
                   "bind": "none",
                   "tag": "h1",
                   "text": "Page not found"
@@ -480,7 +666,7 @@
               {
                 "type": "BoundText",
                 "props": {
-                  "id": "harbor-dispatch-missing-5",
+                  "id": "harbor-dispatch-missing-8",
                   "bind": "none",
                   "tag": "a",
                   "href": "/",
@@ -529,6 +715,44 @@
                   "id": "harbor-dispatch-toc-3",
                   "text": "Footer",
                   "letterbox": "letterbox-wire"
+                },
+                "zones": {
+                  "after": [
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-toc-4",
+                        "tag": "p",
+                        "bind": "public-description",
+                        "text": ""
+                      }
+                    },
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-toc-5",
+                        "tag": "a",
+                        "bind": "public-email",
+                        "text": "",
+                        "mailbox": "press"
+                      }
+                    },
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-toc-6",
+                        "tag": "a",
+                        "bind": "none",
+                        "text": "Home",
+                        "href": "/",
+                        "studio-display": "inline-block",
+                        "studio-padding": "12",
+                        "studio-border-radius": "8",
+                        "studio-color": "#ffffff",
+                        "studio-background-color": "#1855c5"
+                      }
+                    }
+                  ]
                 }
               }
             ],
@@ -536,7 +760,7 @@
               {
                 "type": "BoundText",
                 "props": {
-                  "id": "harbor-dispatch-toc-4",
+                  "id": "harbor-dispatch-toc-7",
                   "bind": "none",
                   "tag": "h1",
                   "text": "Contents"
@@ -584,6 +808,44 @@
                   "id": "harbor-dispatch-sitemap-3",
                   "text": "Footer",
                   "letterbox": "letterbox-wire"
+                },
+                "zones": {
+                  "after": [
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-sitemap-4",
+                        "tag": "p",
+                        "bind": "public-description",
+                        "text": ""
+                      }
+                    },
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-sitemap-5",
+                        "tag": "a",
+                        "bind": "public-email",
+                        "text": "",
+                        "mailbox": "press"
+                      }
+                    },
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-sitemap-6",
+                        "tag": "a",
+                        "bind": "none",
+                        "text": "Home",
+                        "href": "/",
+                        "studio-display": "inline-block",
+                        "studio-padding": "12",
+                        "studio-border-radius": "8",
+                        "studio-color": "#ffffff",
+                        "studio-background-color": "#1855c5"
+                      }
+                    }
+                  ]
                 }
               }
             ],
@@ -591,7 +853,7 @@
               {
                 "type": "BoundText",
                 "props": {
-                  "id": "harbor-dispatch-sitemap-4",
+                  "id": "harbor-dispatch-sitemap-7",
                   "bind": "none",
                   "tag": "h1",
                   "text": "Sitemap"
