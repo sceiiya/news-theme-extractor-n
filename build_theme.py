@@ -159,7 +159,7 @@ def build(recipe):
             kind = spec.get("type")
             options = {
                 "group": {"children", "match"}, "video": {"children"},
-                "stories": {"layout", "heading", "count", "columns", "balanced"},
+                "stories": {"layout", "heading", "count", "columns", "balanced", "suggested"},
                 "text": {"element"}, "ad": {"slot"}, "logo": set(), "navigation": set(),
                 "article": set(), "title": set(), "content": set(), "comments": set(),
                 "links": set(), "search": set(), "letterbox": set(),
@@ -185,6 +185,10 @@ def build(recipe):
                 require(style in COUNTS and type(count) is int and 1 <= count <= 12 and cursor+count <= 60, "Invalid story group")
                 require(isinstance(heading, str) and len(heading) <= 90, "Invalid heading")
                 block = stories(style, count, cursor, heading)
+                if "suggested" in spec:
+                    require(slot == "article" and type(spec["suggested"]) is bool, "Suggestions belong on article pages")
+                    if spec["suggested"]:
+                        block["props"].update({"suggest":"1","suggestions-editable":"1"})
                 cursor += count
                 if style == "grid":
                     cols = spec.get("columns", [3, 2, 1])
@@ -247,6 +251,8 @@ def build(recipe):
                 shell["zones"] = {"after":parts}
             else:
                 zones[region] = parts
+        if slot == "article" and overrides:
+            frame["props"]["suggestions-editable"] = "1"
         if "body" in overrides:
             if slot in ("page","toc","sitemap"):
                 frame["props"]["page-links-editable"] = "1"

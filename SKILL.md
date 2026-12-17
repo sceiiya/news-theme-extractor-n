@@ -30,6 +30,12 @@ Give each component a short descriptive name for Layers. These are the available
 - logo, navigation, search, letterbox, comments, article, title, content and links are native blocks. Use links in Contents and Sitemap, comments in article. Text takes element using the article sources on article pages and the public footer sources elsewhere. Use literal text for static labels.
 - Check that a saved import still has editable layers and meaningful names. Use Save & share to save a customized group to the library. Use independent copies unless the user explicitly wants linked updates.
 
+## Article rows and recommendations
+
+Use wire-rows or bulletin-rows for a text column beside a right-hand photograph. Check a long headline, missing summary, long story body, views and publication date. The reader uses available room for a bounded introduction and clamps stacked previews to three lines. Avoid fixed card heights.
+
+For an article override specify every desired layer, including after-main. Add a stories component with suggested true only when recommendations appear on the reference. Give it a heading, count and layout. Omit the component for pages without recommendations. Confirm the section is selectable, changing its layout works and removing it survives a draft reload. Earlier Studio builds may inject a grid. Never remove real story text to hide a recommendation.
+
 ## Map the design
 
 Use the bundled recipe.json as an example. Change the header family and the ordered arrays of story groups to fit the evidence. Mix layouts across groups when appropriate. Each group is ["layout", "optional heading", optional integer count]. Use an empty heading to specify a count alone. Use 1–12 stories per group and up to 60 per feed. Native arrangements work best at their default counts.

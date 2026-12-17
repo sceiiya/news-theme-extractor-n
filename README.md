@@ -42,4 +42,4 @@ The sample shows editable article content, sharing, phone spacing and footer ele
 
 ## Responsive region example
 
-Run `python3 build_theme.py responsive.json edition.v6.json` for an editable custom masthead, a responsive grid, a bottom ad placement, dynamic article and section layouts, and separate About and Contact compositions. See [Measured layouts](SKILL.md#measured-layouts). These options require Studio support for grid-mode and page-match. Use recipe.json on older installations. Reference measurements are supplied by the assistant or designer. The offline builder does not crawl a URL.
+Run `python3 build_theme.py responsive.json edition.v6.json` for an editable custom masthead, a responsive grid, a bottom ad placement, an editable recommendation list, dynamic article and section layouts, and separate About and Contact compositions. See [Measured layouts](SKILL.md#measured-layouts). These options require Studio support for grid-mode, page-match and suggestions-editable. Use recipe.json on older installations. Reference measurements are supplied by the assistant or designer. The offline builder does not crawl a URL.

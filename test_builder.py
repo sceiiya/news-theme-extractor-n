@@ -17,6 +17,11 @@ class ThemeTests(unittest.TestCase):
         self.assertEqual(home["header"][0]["zones"]["after"][0]["props"]["studio-mobile-gap"], "8")
         self.assertEqual(home["body"][0]["props"]["grid-mode"], "balanced")
         self.assertEqual(home["after-main"][0]["type"], "AdSlot")
+        article = doc["article"]["content"][0]
+        self.assertEqual(article["props"]["suggestions-editable"], "1")
+        self.assertEqual(article["zones"]["after-main"][1]["props"]["suggest"], "1")
+        article_only = build(dict(recipe, regions={**recipe["regions"], "article":{"body":[{"type":"article"}]}}))
+        self.assertNotIn("after-main",article_only["layouts"]["article"]["content"][0]["zones"])
         page = doc["page"]["content"][0]
         self.assertEqual([b["props"]["page-match"] for b in page["zones"]["body"]], ["about","contact","other"])
         self.assertEqual(page["props"]["page-links-editable"], "1")

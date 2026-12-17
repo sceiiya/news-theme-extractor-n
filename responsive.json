@@ -8,7 +8,7 @@
       "body": [{"type":"stories","name":"Lead grid","heading":"Latest","count":6,"columns":[3,2,1],"desktop":{"gap":20},"mobile":{"gap":12}}],
       "after-main": [{"type":"ad","name":"Bottom banner","slot":"horizontal"}]
     },
-    "article": {"body":[{"type":"article","name":"Story body"}],"after-main":[{"type":"comments"}]},
+    "article": {"body":[{"type":"article","name":"Story body"}],"after-main":[{"type":"comments"},{"type":"stories","suggested":true,"heading":"Suggested","name":"Related reading","count":3,"columns":[3,1,1],"balanced":false}]},
     "section": {"body":[{"type":"stories","name":"Section feed","columns":[4,2,1],"count":8,"balanced":false}]},
     "page": {"body":[
       {"type":"group","name":"About","match":"about","desktop":{"padding":32},"mobile":{"padding":12},"children":[{"type":"title"},{"type":"content"}]},
