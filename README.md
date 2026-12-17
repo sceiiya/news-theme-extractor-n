@@ -6,7 +6,7 @@ Turn a news website URL, screenshots or both into an editable Studio V6 theme. Y
 
 ## Install with an AI assistant
 
-> Install the news-theme-extractor-n skill (Templater) from https://github.com/sceiiya/news-theme-extractor-n in my personal skills. Review the files first. Keep SKILL.md, build_theme.py, recipe.json and harbor-dispatch.v6.json together in news-theme-extractor-n. If you cannot install skills here, use the instructions for this conversation and tell me how to save them. Whenever I send V6 and a URL or screenshots, return the finished theme as a downloadable .v6.json attachment.
+> Install the news-theme-extractor-n skill (Templater) from https://github.com/sceiiya/news-theme-extractor-n in my personal skills. Review the files first. Keep SKILL.md, build_theme.py, measure.js, responsive.json, recipe.json and harbor-dispatch.v6.json together in news-theme-extractor-n. If you cannot install skills here, use the instructions for this conversation and tell me how to save them. Whenever I send V6 and a URL or screenshots, return the finished theme as a downloadable .v6.json attachment.
 
 Use a chat with file generation enabled for a direct download. A repository link alone cannot enable tools or persistent installation in every AI.
 
@@ -39,3 +39,7 @@ The included generator uses three header families and 23 native story layouts. I
 ## Article and footer examples
 
 The sample shows editable article content, sharing, phone spacing and footer elements. See [Dynamic articles and footer composition](SKILL.md#dynamic-articles-and-footer-composition) for field names and the recipe format. Use a Studio V6 build with article parts and public site bindings to preview these additions.
+
+## Responsive region example
+
+Run `python3 build_theme.py responsive.json edition.v6.json` for an editable custom masthead, a responsive grid, a bottom ad placement, dynamic article and section layouts, and separate About and Contact compositions. See [Measured layouts](SKILL.md#measured-layouts). These options require Studio support for grid-mode and page-match. Use recipe.json on older installations. Reference measurements are supplied by the assistant or designer. The offline builder does not crawl a URL.

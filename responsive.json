@@ -1,0 +1,19 @@
+{
+  "name": "Harbor Edition",
+  "header": "reuters-v2",
+  "article_fields": ["content"],
+  "regions": {
+    "home": {
+      "header": [{"type":"group","name":"Masthead","desktop":{"display":"flex","justify-content":"space-between","gap":20},"mobile":{"flex-direction":"column","gap":8},"children":[{"type":"logo"},{"type":"navigation"}]}],
+      "body": [{"type":"stories","name":"Lead grid","heading":"Latest","count":6,"columns":[3,2,1],"desktop":{"gap":20},"mobile":{"gap":12}}],
+      "after-main": [{"type":"ad","name":"Bottom banner","slot":"horizontal"}]
+    },
+    "article": {"body":[{"type":"article","name":"Story body"}],"after-main":[{"type":"comments"}]},
+    "section": {"body":[{"type":"stories","name":"Section feed","columns":[4,2,1],"count":8,"balanced":false}]},
+    "page": {"body":[
+      {"type":"group","name":"About","match":"about","desktop":{"padding":32},"mobile":{"padding":12},"children":[{"type":"title"},{"type":"content"}]},
+      {"type":"group","name":"Contact","match":"contact","children":[{"type":"title"},{"type":"content"},{"type":"text","name":"Press contact","element":{"source":"email","tag":"a"}}]},
+      {"type":"group","name":"Other pages","match":"other","children":[{"type":"title"},{"type":"content"}]}
+    ]}
+  }
+}

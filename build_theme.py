@@ -20,7 +20,7 @@ def require(condition, message):
 
 
 def build(recipe):
-    require(isinstance(recipe, dict) and set(recipe) <= {"name", "header", "home", "section", "action", "measure", "masthead", "article_fields", "article_spacing", "footer", "footer_only", "article_elements"}, "Unknown recipe fields")
+    require(isinstance(recipe, dict) and set(recipe) <= {"regions", "name", "header", "home", "section", "action", "measure", "masthead", "article_fields", "article_spacing", "footer", "footer_only", "article_elements"}, "Unknown recipe fields")
     name = recipe.get("name")
     require(isinstance(name, str) and 0 < len(name.strip()) <= 80, "Use a design name of 1 to 80 characters")
     slug = re.sub("[^a-z0-9]+", "-", name.lower()).strip("-")[:40] or "publication"
@@ -63,6 +63,8 @@ def build(recipe):
     require(isinstance(elements, list) and isinstance(footer, list) and type(recipe.get("footer_only", False)) is bool,
             "Supply lists of editable elements")
     require(footer or not recipe.get("footer_only"), "Supply custom footer elements first")
+    regions = recipe.get("regions", {})
+    require(isinstance(regions,dict) and set(regions) <= set("home article section tag page missing toc sitemap".split()), "Invalid layout slot")
     layouts = {}
     for slot in ("home", "article", "section", "tag", "page", "missing", "toc", "sitemap"):
         prefix = slug + "-" + slot
@@ -115,7 +117,9 @@ def build(recipe):
             if recipe.get("footer_only"):
                 foot["props"]["mantle-mode"] = "custom-only"
         body = []
-        if slot in ("home", "section"):
+        if isinstance(regions.get(slot),dict) and "body" in regions[slot]:
+            pass
+        elif slot in ("home", "section"):
             rows = recipe.get(slot)
             require(isinstance(rows, list) and rows, "Supply story groups for " + slot)
             offset = 0
@@ -142,6 +146,112 @@ def build(recipe):
                 body.append(node("BoundText", bind="none", tag="a", href="/", text="Home"))
         if body:
             zones["body"] = body
+        # A measured region replaces only that part of the standard layout.
+        overrides = regions.get(slot, {})
+        require(isinstance(overrides, dict) and set(overrides) <= {
+            "header", "before-main", "aside-start", "body", "aside-end", "after-main", "footer"
+        }, "Unknown frame region")
+        cursor = 0
+
+        def component(spec, depth=0):
+            nonlocal cursor
+            require(depth <= 10 and serial < 300 and isinstance(spec, dict), "Invalid or oversized component tree")
+            kind = spec.get("type")
+            options = {
+                "group": {"children", "match"}, "video": {"children"},
+                "stories": {"layout", "heading", "count", "columns", "balanced"},
+                "text": {"element"}, "ad": {"slot"}, "logo": set(), "navigation": set(),
+                "article": set(), "title": set(), "content": set(), "comments": set(),
+                "links": set(), "search": set(), "letterbox": set(),
+            }
+            require(kind in options and set(spec) <= options[kind] | {"type", "name", "desktop", "tablet", "mobile"}, "Invalid component or options")
+            label = spec.get("name", kind.title())
+            require(isinstance(label, str) and 0 < len(label.strip()) <= 80, "Name the layer")
+            if kind in ("group", "video"):
+                children = spec.get("children", [])
+                require(isinstance(children, list), "Use a list of children")
+                block = node("Container")
+                block["zones"] = {"content": [component(x, depth+1) for x in children]}
+                if kind == "video":
+                    require(children, "Add an editable caption or overlay for the video background")
+                    block["props"]["studio-media"] = "video"
+                if "match" in spec:
+                    require(slot == "page" and spec["match"] in ("about", "contact", "other"), "Invalid page match")
+                    block["props"]["page-match"] = spec["match"]
+            elif kind == "stories":
+                style = spec.get("layout", "grid")
+                count = spec.get("count", 6 if style == "grid" else COUNTS.get(style))
+                heading = spec.get("heading", "")
+                require(style in COUNTS and type(count) is int and 1 <= count <= 12 and cursor+count <= 60, "Invalid story group")
+                require(isinstance(heading, str) and len(heading) <= 90, "Invalid heading")
+                block = stories(style, count, cursor, heading)
+                cursor += count
+                if style == "grid":
+                    cols = spec.get("columns", [3, 2, 1])
+                    require(isinstance(cols, list) and len(cols)==3 and all(type(n) is int and 1<=n<=6 for n in cols), "Provide three column counts")
+                    require(type(spec.get("balanced", True)) is bool, "Use true or false")
+                    block["props"]["grid-mode"] = "balanced" if spec.get("balanced", True) else "responsive"
+                    for key, value in zip(("columns","tablet-columns","mobile-columns"), cols):
+                        block["props"]["grid-"+key] = str(value)
+                else:
+                    require("columns" not in spec and "balanced" not in spec, "Columns require a grid")
+            elif kind == "text":
+                public = {"name","domain","url","description","language","newsletter","email"}
+                block = element(spec.get("element"), allowed if slot=="article" else public, "article-" if slot=="article" else "public-")
+            elif kind == "ad":
+                require(spec.get("slot") in ("horizontal","vertical","square","card","pair","carousel"), "Choose a native ad placement")
+                block = node("AdSlot", **{"ad-behavior":spec["slot"]})
+            elif kind in ("logo","navigation"):
+                block = node("BoundText", bind="site-"+kind)
+            else:
+                require(kind not in ("article","comments") or slot=="article", "Use on article only")
+                require(kind not in ("title","content") or slot=="page", "Use on page only")
+                require(kind!="links" or slot in ("sitemap","toc"), "Invalid links placement")
+                block = node({"article":"ArticleBody","title":"PageTitle","content":"PageContent","links":"PageLinks",
+                              "comments":"ReaderComments","letterbox":"Letterbox","search":"ArticleSearch"}[kind],
+                             **(article if kind=="article" else {}))
+            props = block["props"]
+            props["component-name"] = label
+            for device, pre in (("desktop",""),("tablet","tablet-"),("mobile","mobile-")):
+                styles = spec.get(device, {})
+                require(isinstance(styles, dict), "Use an object for device styles")
+                for key, value in styles.items():
+                    if key in ("color","background-color","border-color"):
+                        require(isinstance(value,str) and re.fullmatch("#[a-fA-F0-9]{6}",value), "Invalid colour")
+                    elif key == "display":
+                        require(value in ("block","none","grid","flex","inline-block","inline-flex"), "Invalid display")
+                    elif key == "text-align":
+                        require(value in ("left","center","right"), "Invalid alignment")
+                    elif key == "flex-direction":
+                        require(value in ("row","column","row-reverse","column-reverse"), "Invalid direction")
+                    elif key == "justify-content":
+                        require(value in ("start","center","end","space-around","space-between"), "Invalid justification")
+                    elif key == "font-weight":
+                        require(type(value) is int and value in range(400,901,100), "Invalid weight")
+                    else:
+                        limits = {"grid-template-columns":6, "width":100, "max-width":100, "border-width":32}
+                        require(key in limits or key in ("gap","padding","padding-inline","padding-block","margin-bottom","font-size","order","border-radius"), "Unsupported style")
+                        require(type(value) is int and (1 if key in limits else 0)<=value<=limits.get(key,320), "Invalid size")
+                    props["studio-"+pre+key] = str(value)
+            return block
+
+        for region in ("header","before-main","aside-start","body","aside-end","after-main","footer"):
+            if region not in overrides:
+                continue
+            specs = overrides[region]
+            require(isinstance(specs, list), "Use an array for each region")
+            parts = [component(x) for x in specs]
+            if region in ("header","footer"):
+                shell = zones[region][0]
+                shell["props"].update({"mantle-mode":"custom-only","share-mode":"independent"})
+                shell["zones"] = {"after":parts}
+            else:
+                zones[region] = parts
+        if "body" in overrides:
+            if slot in ("page","toc","sitemap"):
+                frame["props"]["page-links-editable"] = "1"
+            if slot=="home":
+                frame["props"]["story_budget"] = str(cursor)
         layouts[slot] = dict(id="studio-" + prefix, name=name.strip(), scope="page", kind=slot,
                              locked=False, permanent=False, detached=True, studio_copy=True, content=[frame])
     return {"version": 1, "layouts": layouts}

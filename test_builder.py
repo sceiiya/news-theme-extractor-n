@@ -9,6 +9,23 @@ RECIPE = json.loads((ROOT / "recipe.json").read_text(encoding="utf-8"))
 
 
 class ThemeTests(unittest.TestCase):
+    def test_responsive(self):
+        recipe = json.loads((ROOT/"responsive.json").read_text())
+        doc = build(recipe)["layouts"]
+        home = doc["home"]["content"][0]["zones"]
+        self.assertEqual(home["header"][0]["props"]["share-mode"], "independent")
+        self.assertEqual(home["header"][0]["zones"]["after"][0]["props"]["studio-mobile-gap"], "8")
+        self.assertEqual(home["body"][0]["props"]["grid-mode"], "balanced")
+        self.assertEqual(home["after-main"][0]["type"], "AdSlot")
+        page = doc["page"]["content"][0]
+        self.assertEqual([b["props"]["page-match"] for b in page["zones"]["body"]], ["about","contact","other"])
+        self.assertEqual(page["props"]["page-links-editable"], "1")
+        for bad in [{"type":"stories","columns":[3,2,0]}, {"type":"group","match":"contact"},
+                    {"type":"text","element":{"text":"OK"},"mobile":{"display":"url(x)"}},
+                    {"type":"group","share-id":"private"}, {"type":"ad","slot":"script"}]:
+            with self.assertRaises(ValueError):
+                build(dict(RECIPE,regions={"home":{"body":[bad]}}))
+
     def test_example(self):
         doc = build(RECIPE)
         self.assertEqual(doc, json.loads((ROOT / "harbor-dispatch.v6.json").read_text(encoding="utf-8")))

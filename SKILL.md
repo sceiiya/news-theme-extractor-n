@@ -14,6 +14,22 @@ When someone sends **V6** with a reference URL or screenshots, produce a downloa
 3. Measure column proportions, navigation, lead text and image order, row counts, story density, rails, spacing, footer, mobile stacking and article width. Use site data bindings. Leave out copied stories, logos, analytics, external scripts, tracking, cookies, private data and fixed ad creatives. Reserve visual similarity for the layout.
 4. Use a distinct theme name. If a prior version is known, increment the version in the display name and output filename. Keep existing files intact.
 
+## Measured layouts
+
+When browser evaluation is available, evaluate the bundled measure.js expression after fonts and content settle at each viewport. It returns up to 600 visible boxes with parent indexes, candidate roles and computed styles. Match across sizes by region, visual position and purpose, since indexes may change. Validate inferred roles visually. Translate track sizes and padding to supported recipe fields, never execute arbitrary reference code. Repeat on the imported preview and refine major mismatches before delivery.
+
+Use responsive.json as a starting point for a measured replica on a compatible Studio build. Keep recipe.json for earlier builds. Collect desktop, tablet and mobile views of Home, an article, a section, About and Contact. Record each region in reading order, with its purpose, bounding box, visible card count, crop, gap, alignment, wrapping and visibility. Compare at 1440, 1024, 768, 600 and 390 px and on both sides of the two breakpoints. Use browser measurements where available. Mark assumptions and report remaining differences. Do not flatten the page to a screenshot, embed the original site or copy scripts or visitor data.
+
+Use regions keyed by any of the eight layout names. Each region array replaces just that region. Use header, before-main, aside-start, body, aside-end, after-main or footer. Header and footer overrides become independent custom compositions. Put a full-width bottom block in after-main. Put all feed groups for a measured page in its body and include an article block on the article page. Use the page layout with group match values about, contact and other for the three paths. Include title and content where site data belongs. This styles existing pages without creating records.
+
+Give each component a short descriptive name for Layers. These are the available types.
+
+- group contains children. Nest groups for rows and columns. For example use desktop {"display":"grid","grid-template-columns":3,"gap":18} and mobile {"grid-template-columns":1,"gap":10}. Numeric width and max-width are percentages. Padding, padding-inline, padding-block, margin-bottom, gap, font-size and border-radius are pixels. Use order, flex-direction, justify-content, text-align, font-weight, color and background-color to match the reference. Tablet overrides apply through 1024 px and mobile through 600 px. Use display none for hidden elements.
+- stories accepts layout, count and heading. Grid accepts columns [desktop,tablet,mobile]. Balanced grids hide an incomplete row unless a single missing card can be filled by an eligible ad. Use balanced false for feeds that should always show partial rows. Check sparse cases as well as full grids.
+- ad accepts slot horizontal, vertical, square, card, pair or carousel. A video group needs children for its editable overlay. Select the group in Studio to supply an authorized video background. This is a placeholder for media, not a player.
+- logo, navigation, search, letterbox, comments, article, title, content and links are native blocks. Use links in Contents and Sitemap, comments in article. Text takes element using the article sources on article pages and the public footer sources elsewhere. Use literal text for static labels.
+- Check that a saved import still has editable layers and meaningful names. Use Save & share to save a customized group to the library. Use independent copies unless the user explicitly wants linked updates.
+
 ## Map the design
 
 Use the bundled recipe.json as an example. Change the header family and the ordered arrays of story groups to fit the evidence. Mix layouts across groups when appropriate. Each group is ["layout", "optional heading", optional integer count]. Use an empty heading to specify a count alone. Use 1–12 stories per group and up to 60 per feed. Native arrangements work best at their default counts.
@@ -25,7 +41,7 @@ Use the bundled recipe.json as an example. Change the header family and the orde
 | nbc-news | Navy masthead, stacked leads and latest-news rail | bulletin-lead 8, bulletin-split 3, bulletin-grid 4, bulletin-rows 6, bulletin-world 2 |
 | Any of these | Standard cards | grid 4, list 5, row 3, hero 4, lead-stack 4 |
 
-Use an integer measure of 520–1100 for the article column. An empty action hides extra buttons. Use a short label if requested. The header and footer are shared visually across all pages. Use only supported presets. A new renderer, exact custom typography, a live market feed or bespoke interactive behavior may need additional Studio development.
+Use an integer measure of 520–1100 for the article column. An empty action hides extra buttons. Use a short label if requested. Without region overrides the header and footer are shared visually across all pages. Use only supported presets. A new renderer, exact custom typography, a live market feed or bespoke interactive behavior may need additional Studio development.
 
 ## Editable components
 
