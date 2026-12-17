@@ -2,14 +2,18 @@
   "name": "Harbor Edition",
   "header": "reuters-v2",
   "article_fields": ["content"],
+  "frames":{"section":{"width":"desktop","main_max_px":900,"aside":"right","aside_percent":25},"tag":{"width":"desktop"}},
   "regions": {
     "home": {
       "header": [{"type":"group","name":"Masthead","desktop":{"display":"flex","justify-content":"space-between","gap":20},"mobile":{"flex-direction":"column","gap":8},"children":[{"type":"logo"},{"type":"navigation"}]}],
-      "body": [{"type":"stories","name":"Lead grid","heading":"Latest","count":6,"columns":[3,2,1],"desktop":{"gap":20},"mobile":{"gap":12}}],
+      "body": [{"type":"stories","name":"Lead grid","heading":"Latest","interactions":{"desktop":{"action":"rise","trigger":"scroll","duration":450},"mobile":{"action":"carousel","motion":"fade"}},"count":6,"columns":[3,2,1],"desktop":{"gap":20},"mobile":{"gap":12}}],
       "after-main": [{"type":"ad","name":"Bottom banner","slot":"horizontal"}]
     },
     "article": {"body":[{"type":"article","name":"Story body"}],"after-main":[{"type":"comments"},{"type":"stories","suggested":true,"heading":"Suggested","name":"Related reading","count":3,"columns":[3,1,1],"balanced":false}]},
-    "section": {"body":[{"type":"stories","name":"Section feed","columns":[4,2,1],"count":8,"balanced":false}]},
+    "section": {
+      "aside-end":[{"type":"text","name":"Section help","element":{"text":"About this section"},"interactions":{"desktop":{"action":"tooltip","trigger":"hover","text":"Read the latest stories here."},"mobile":{"action":"dialog","trigger":"click","title":"About this section","text":"Read the latest stories here."}}}],
+      "after-main":[{"type":"text","name":"More information","element":{"text":"How we report"},"interactions":{"desktop":{"action":"expand","text":"Our editors review each story."}}}],
+      "body":[{"type":"stories","name":"Section feed","columns":[4,2,1],"count":8,"balanced":false}]},
     "page": {"body":[
       {"type":"group","name":"About","match":"about","desktop":{"padding":32},"mobile":{"padding":12},"children":[{"type":"title"},{"type":"content"}]},
       {"type":"group","name":"Contact","match":"contact","children":[{"type":"title"},{"type":"content"},{"type":"text","name":"Press contact","element":{"source":"email","tag":"a"}}]},

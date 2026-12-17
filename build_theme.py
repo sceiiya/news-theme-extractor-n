@@ -19,8 +19,39 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def interactions(value, kind):
+    require(isinstance(value, dict) and set(value) <= {"desktop","tablet","mobile"}, "Unknown interaction viewport")
+    effects = {"fade","rise","slide","scale","lift","zoom"}
+    result = {}
+    for device, spec in value.items():
+        require(isinstance(spec, dict) and set(spec) <= {"trigger","action","duration","easing","delay","text","title","motion"}, "Invalid interaction options")
+        action = spec.get("action")
+        require(action in effects | {"dialog","tooltip","expand","carousel","none"}, "Unknown action")
+        if action == "none":
+            result[device] = {"action":"none"}
+            continue
+        if action == "carousel":
+            require(kind in ("stories","group"), "Use a story grid or group for a carousel")
+        events = ["click"]
+        if action in effects or action == "tooltip":
+            events += ["hover","focus"]
+        if action in effects:
+            events += ["load","scroll"]
+        trigger = spec.get("trigger", "scroll" if action in effects else "click")
+        require(trigger in events, "Invalid trigger for action")
+        if action in ("tooltip","expand","dialog"):
+            require(isinstance(spec.get("text"),str) and spec["text"].strip() and len(spec["text"])<=1000, "Add plain message text")
+        require(isinstance(spec.get("title",""),str) and len(spec.get("title",""))<=100, "Invalid title")
+        for key,limit in (("duration",3000),("delay",2000)):
+            require(type(spec.get(key,0)) is int and 0<=spec.get(key,0)<=limit, "Invalid timing")
+        require(spec.get("motion","none") in effects | {"none"}, "Invalid motion")
+        require(spec.get("easing","ease-out") in ("ease","ease-in","ease-out","ease-in-out","linear"), "Invalid easing")
+        result[device] = dict(spec, trigger=trigger)
+    return json.dumps(result, ensure_ascii=False, separators=(",",":"))
+
+
 def build(recipe):
-    require(isinstance(recipe, dict) and set(recipe) <= {"regions", "name", "header", "home", "section", "action", "measure", "masthead", "article_fields", "article_spacing", "footer", "footer_only", "article_elements"}, "Unknown recipe fields")
+    require(isinstance(recipe, dict) and set(recipe) <= {"frames", "regions", "name", "header", "home", "section", "action", "measure", "masthead", "article_fields", "article_spacing", "footer", "footer_only", "article_elements"}, "Unknown recipe fields")
     name = recipe.get("name")
     require(isinstance(name, str) and 0 < len(name.strip()) <= 80, "Use a design name of 1 to 80 characters")
     slug = re.sub("[^a-z0-9]+", "-", name.lower()).strip("-")[:40] or "publication"
@@ -63,6 +94,8 @@ def build(recipe):
     require(isinstance(elements, list) and isinstance(footer, list) and type(recipe.get("footer_only", False)) is bool,
             "Supply lists of editable elements")
     require(footer or not recipe.get("footer_only"), "Supply custom footer elements first")
+    frames = recipe.get("frames", {})
+    require(isinstance(frames,dict) and set(frames)<=set("home article section tag page missing toc sitemap".split()),"Unknown frame")
     regions = recipe.get("regions", {})
     require(isinstance(regions,dict) and set(regions) <= set("home article section tag page missing toc sitemap".split()), "Invalid layout slot")
     layouts = {}
@@ -83,6 +116,22 @@ def build(recipe):
                         sort="newest", meta="date-views", heading=heading, **props)
 
         frame = node("PageFrame", frame="beams")
+        settings = frames.get(slot,{})
+        require(isinstance(settings,dict) and set(settings)<={"width","aside","aside_percent","main_max_px"},"Invalid frame options")
+        if "width" in settings:
+            require(settings["width"] in ("reading","desktop","wide","fluid"),"Unknown frame width")
+            frame["props"]["studio-frame-cap"]=settings["width"]
+        if "main_max_px" in settings:
+            n=settings["main_max_px"]
+            require(type(n) is int and 320<=n<=2400,"Use a 320 to 2400 pixel main width")
+            frame["props"]["main-max-px"]=str(n)
+        if "aside" in settings:
+            require(settings["aside"] in ("off","left","right"),"Unknown aside position")
+            frame["props"]["rail"]=settings["aside"]
+        if "aside_percent" in settings:
+            n=settings["aside_percent"]
+            require(type(n) is int and 15<=n<=45,"Use a 15 to 45 percent aside")
+            frame["props"]["rail-width"]=str(n)
         zones = frame["zones"] = {
             "header": [node("Header", variant=variant, logo="left", text="Site title",
                             title_place="with-logo", button="button-" + family, **masthead)],
@@ -164,7 +213,7 @@ def build(recipe):
                 "article": set(), "title": set(), "content": set(), "comments": set(),
                 "links": set(), "search": set(), "letterbox": set(),
             }
-            require(kind in options and set(spec) <= options[kind] | {"type", "name", "desktop", "tablet", "mobile"}, "Invalid component or options")
+            require(kind in options and set(spec) <= options[kind] | {"interactions", "type", "name", "desktop", "tablet", "mobile"}, "Invalid component or options")
             label = spec.get("name", kind.title())
             require(isinstance(label, str) and 0 < len(label.strip()) <= 80, "Name the layer")
             if kind in ("group", "video"):
@@ -216,6 +265,11 @@ def build(recipe):
                              **(article if kind=="article" else {}))
             props = block["props"]
             props["component-name"] = label
+            if "interactions" in spec:
+                require(kind not in ("ad","comments"),"Use a surrounding group for this interaction")
+                props["interactions"]=interactions(spec["interactions"],kind)
+                if any(item.get("action")=="carousel" for item in spec["interactions"].values()):
+                    require(kind=="group" and len(children)>=2 or kind=="stories" and style=="grid","Provide multiple slides or a grid")
             for device, pre in (("desktop",""),("tablet","tablet-"),("mobile","mobile-")):
                 styles = spec.get(device, {})
                 require(isinstance(styles, dict), "Use an object for device styles")

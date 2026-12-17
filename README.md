@@ -40,6 +40,10 @@ The included generator uses three header families and 23 native story layouts. I
 
 The sample shows editable article content, sharing, phone spacing and footer elements. See [Dynamic articles and footer composition](SKILL.md#dynamic-articles-and-footer-composition) for field names and the recipe format. Use a Studio V6 build with article parts and public site bindings to preview these additions.
 
+## Interactions in v1.3
+
+See [Replicate interactions and page widths](SKILL.md#replicate-interactions-and-page-widths). The measurement helper reports motion and visible state for comparison. The assistant maps observed behavior to editable controls in the recipe. The example includes a desktop tooltip, a mobile dialog, expandable details, a responsive carousel and a centered section with an aside. Use a Studio build supporting interactions. Earlier builds can ignore new properties.
+
 ## Responsive region example
 
 Run `python3 build_theme.py responsive.json edition.v6.json` for an editable custom masthead, a responsive grid, a bottom ad placement, an editable recommendation list, dynamic article and section layouts, and separate About and Contact compositions. See [Measured layouts](SKILL.md#measured-layouts). These options require Studio support for grid-mode, page-match and suggestions-editable. Use recipe.json on older installations. Reference measurements are supplied by the assistant or designer. The offline builder does not crawl a URL.

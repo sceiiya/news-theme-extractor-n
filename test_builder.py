@@ -31,6 +31,19 @@ class ThemeTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build(dict(RECIPE,regions={"home":{"body":[bad]}}))
 
+    def test_interactions(self):
+        doc = build(json.loads((ROOT/"responsive.json").read_text()))
+        frame=doc["layouts"]["section"]["content"][0]
+        self.assertEqual(frame["props"]["studio-frame-cap"],"desktop")
+        self.assertEqual(frame["props"]["rail-width"],"25")
+        config=json.loads(frame["zones"]["aside-end"][0]["props"]["interactions"])
+        self.assertEqual(config["desktop"]["trigger"],"hover")
+        self.assertEqual(config["mobile"]["action"],"dialog")
+        for spec in [{"action":"script"},{"action":"dialog"},{"action":"rise","duration":4000},
+                     {"action":"expand","trigger":"scroll","text":"Bad"},{"action":"carousel"}]:
+            with self.assertRaises(ValueError):
+                build(dict(RECIPE, regions={"home":{"body":[{"type":"text","element":{"text":"Test"},"interactions":{"mobile":spec}}]}}))
+
     def test_example(self):
         doc = build(RECIPE)
         self.assertEqual(doc, json.loads((ROOT / "harbor-dispatch.v6.json").read_text(encoding="utf-8")))

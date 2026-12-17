@@ -2,7 +2,7 @@
 (() => {
   const blocks = []
   const ids = new Map()
-  for (const el of document.querySelectorAll("header,nav,main,aside,footer,article,section,div,ul,ol,h1,h2,h3,p,img,video,iframe,form,button,figure")) {
+  for (const el of document.querySelectorAll("header,nav,main,aside,footer,article,section,div,ul,ol,h1,h2,h3,p,img,video,iframe,form,button,figure,a,details,summary,dialog,[role=tooltip],[role=dialog],[aria-expanded]")) {
     if (blocks.length >= 600) break
     const rect = el.getBoundingClientRect()
     if (rect.width < 8 || rect.height < 8) continue
@@ -14,12 +14,25 @@
       : tag === "video" || /\b(video|player)\b/.test(tokens) ? "video"
       : el.querySelectorAll(":scope > article").length >= 2 ? "stories"
       : tag === "iframe" ? "embed" : tag
-    if (role === "div" && el.childElementCount < 2 && !/grid|flex/.test(css.display)) continue
+    if (role === "div" && !el.hasAttribute("role") && el.childElementCount < 2 && !/grid|flex/.test(css.display)) continue
     let parent = el.parentElement
     while (parent && !ids.has(parent)) parent = parent.parentElement
     const id = blocks.length
     ids.set(el, id)
     blocks.push({
+      interaction: {
+        role: el.getAttribute("role"), expanded: el.getAttribute("aria-expanded"),
+        popup: el.getAttribute("aria-haspopup"), hasTitle: el.hasAttribute("title"),
+        focused: el === document.activeElement, hovered: el.matches(":hover"),
+        open: el.matches("dialog[open],details[open]"), cursor:css.cursor,
+        transition: [css.transitionProperty,css.transitionDuration,css.transitionDelay,css.transitionTimingFunction],
+        animation: [css.animationName,css.animationDuration,css.animationDelay,css.animationTimingFunction],
+        transform: css.transform, opacity:css.opacity, scrollSnap:css.scrollSnapType,
+        activeMotion: el.getAnimations().slice(0,4).map(a => ({
+          duration:a.effect?.getTiming().duration,
+          frames:a.effect?.getKeyframes().slice(0,6).map(({opacity, transform, translate, scale, offset})=>({opacity,transform,translate,scale,offset}))
+        }))
+      },
       id, parent: ids.get(parent) ?? null, role,
       box: [rect.x + scrollX, rect.y + scrollY, rect.width, rect.height].map(Math.round),
       display: css.display, tracks: css.gridTemplateColumns, gap: css.gap,
