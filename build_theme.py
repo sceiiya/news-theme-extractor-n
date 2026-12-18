@@ -117,7 +117,11 @@ def build(recipe):
 
         frame = node("PageFrame", frame="beams")
         settings = frames.get(slot,{})
-        require(isinstance(settings,dict) and set(settings)<={"width","aside","aside_percent","main_max_px"},"Invalid frame options")
+        require(isinstance(settings,dict) and set(settings)<={"width","aside","aside_percent","main_max_px","fit_aside","include_comments"},"Invalid frame options")
+        for key, prop in (("fit_aside","aside-fit"),("include_comments","aside-comments")):
+            if key in settings:
+                require(slot == "article" and type(settings[key]) is bool, "Use a boolean on the article frame")
+                frame["props"][prop] = "1" if settings[key] else "0"
         if "width" in settings:
             require(settings["width"] in ("reading","desktop","wide","fluid"),"Unknown frame width")
             frame["props"]["studio-frame-cap"]=settings["width"]
@@ -208,7 +212,7 @@ def build(recipe):
             kind = spec.get("type")
             options = {
                 "group": {"children", "match"}, "video": {"children"},
-                "stories": {"layout", "heading", "count", "columns", "balanced", "suggested"},
+                "stories": {"layout", "heading", "count", "columns", "balanced", "suggested", "fill_ad"},
                 "text": {"element"}, "ad": {"slot"}, "logo": set(), "navigation": set(),
                 "article": set(), "title": set(), "content": set(), "comments": set(),
                 "links": set(), "search": set(), "letterbox": set(),
@@ -234,6 +238,9 @@ def build(recipe):
                 require(style in COUNTS and type(count) is int and 1 <= count <= 12 and cursor+count <= 60, "Invalid story group")
                 require(isinstance(heading, str) and len(heading) <= 90, "Invalid heading")
                 block = stories(style, count, cursor, heading)
+                if "fill_ad" in spec:
+                    require(style == "grid" and type(spec["fill_ad"]) is bool, "Use a boolean on a grid")
+                    block["props"]["grid-fill-ad"] = "1" if spec["fill_ad"] else "0"
                 if "suggested" in spec:
                     require(slot == "article" and type(spec["suggested"]) is bool, "Suggestions belong on article pages")
                     if spec["suggested"]:

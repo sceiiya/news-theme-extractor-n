@@ -2,14 +2,14 @@
   "name": "Harbor Edition",
   "header": "reuters-v2",
   "article_fields": ["content"],
-  "frames":{"section":{"width":"desktop","main_max_px":900,"aside":"right","aside_percent":25},"tag":{"width":"desktop"}},
+  "frames":{"article":{"aside":"right","fit_aside":true,"include_comments":true},"section":{"width":"desktop","main_max_px":900,"aside":"right","aside_percent":25},"tag":{"width":"desktop"}},
   "regions": {
     "home": {
       "header": [{"type":"group","name":"Masthead","desktop":{"display":"flex","justify-content":"space-between","gap":20},"mobile":{"flex-direction":"column","gap":8},"children":[{"type":"logo"},{"type":"navigation"}]}],
       "body": [{"type":"stories","name":"Lead grid","heading":"Latest","interactions":{"desktop":{"action":"rise","trigger":"scroll","duration":450},"mobile":{"action":"carousel","motion":"fade"}},"count":6,"columns":[3,2,1],"desktop":{"gap":20},"mobile":{"gap":12}}],
       "after-main": [{"type":"ad","name":"Bottom banner","slot":"horizontal"}]
     },
-    "article": {"body":[{"type":"article","name":"Story body"}],"after-main":[{"type":"comments"},{"type":"stories","suggested":true,"heading":"Suggested","name":"Related reading","count":3,"columns":[3,1,1],"balanced":false}]},
+    "article": {"aside-end":[{"type":"stories","layout":"row","count":8,"name":"More stories"}],"body":[{"type":"article","name":"Story body"}],"after-main":[{"type":"comments"},{"type":"stories","suggested":true,"heading":"Suggested","name":"Related reading","count":8,"columns":[4,2,1],"balanced":true,"fill_ad":true}]},
     "section": {
       "aside-end":[{"type":"text","name":"Section help","element":{"text":"About this section"},"interactions":{"desktop":{"action":"tooltip","trigger":"hover","text":"Read the latest stories here."},"mobile":{"action":"dialog","trigger":"click","title":"About this section","text":"Read the latest stories here."}}}],
       "after-main":[{"type":"text","name":"More information","element":{"text":"How we report"},"interactions":{"desktop":{"action":"expand","text":"Our editors review each story."}}}],

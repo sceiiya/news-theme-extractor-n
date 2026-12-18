@@ -47,3 +47,9 @@ See [Replicate interactions and page widths](SKILL.md#replicate-interactions-and
 ## Responsive region example
 
 Run `python3 build_theme.py responsive.json edition.v6.json` for an editable custom masthead, a responsive grid, a bottom ad placement, an editable recommendation list, dynamic article and section layouts, and separate About and Contact compositions. See [Measured layouts](SKILL.md#measured-layouts). These options require Studio support for grid-mode, page-match and suggestions-editable. Use recipe.json on older installations. Reference measurements are supplied by the assistant or designer. The offline builder does not crawl a URL.
+
+## Story grids and advertising
+
+Use the article example in responsive.json. Set balanced to true and fill_ad to true on a stories grid to allow one compatible ad when the last row lacks exactly one story. Four columns with seven stories can show seven stories and an ad. Five or six stories show one complete row. Without an eligible ad the incomplete row disappears. Use fill_ad false to suppress the filler or balanced false to retain partial rows. A single column keeps all stories.
+
+Set fit_aside and include_comments on the article frame to fit whole sidebar cards alongside the article and comments. Leave space after the first card for automatic sidebar advertising. Verify short and long articles and stacked mobile layouts. Check the measured shape and sibling position at each width before choosing a dedicated native ad slot. Avoid duplicating automatic placements or importing source creatives. Site settings and inventory control delivery. These options require a Studio reader that supports them.

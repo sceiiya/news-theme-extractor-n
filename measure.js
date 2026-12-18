@@ -34,6 +34,10 @@
         }))
       },
       id, parent: ids.get(parent) ?? null, role,
+      ...(role === "ad" ? {
+        shape: rect.width < .9 * rect.height ? "portrait" : rect.width > 1.1 * rect.height ? "landscape" : "square",
+        siblingIndex: Array.from(el.parentElement.children).indexOf(el)
+      } : {}),
       box: [rect.x + scrollX, rect.y + scrollY, rect.width, rect.height].map(Math.round),
       display: css.display, tracks: css.gridTemplateColumns, gap: css.gap,
       direction: css.flexDirection, order: css.order, padding: css.padding,

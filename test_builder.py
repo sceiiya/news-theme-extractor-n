@@ -9,6 +9,20 @@ RECIPE = json.loads((ROOT / "recipe.json").read_text(encoding="utf-8"))
 
 
 class ThemeTests(unittest.TestCase):
+    def test_ad_and_aside_options(self):
+        recipe = json.loads((ROOT/"responsive.json").read_text())
+        for enabled in (True, False):
+            recipe["frames"]["article"]["fit_aside"] = enabled
+            grid = recipe["regions"]["article"]["after-main"][1]
+            grid["fill_ad"] = enabled
+            article = build(recipe)["layouts"]["article"]["content"][0]
+            self.assertEqual(article["props"]["aside-fit"], str(int(enabled)))
+            self.assertEqual(article["props"]["aside-comments"], "1")
+            self.assertEqual(article["zones"]["after-main"][1]["props"]["grid-fill-ad"], str(int(enabled)))
+        grid["fill_ad"] = "false"
+        with self.assertRaises(ValueError):
+            build(recipe)
+
     def test_responsive(self):
         recipe = json.loads((ROOT/"responsive.json").read_text())
         doc = build(recipe)["layouts"]

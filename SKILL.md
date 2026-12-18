@@ -113,3 +113,9 @@ If code execution is unavailable but file creation works, write the final JSON d
 - Where Studio is available, use a detached import. Compare home, section and article at 390, 1440 and 1920 px and check sparse feeds, cropped photos, empty space and horizontal overflow. Report only checks performed.
 - Hand over the actual .v6.json file first. A recipe alone cannot be imported. Summarize the pages, reference gaps and unsupported differences.
 - Tell the user to open Templates → Import theme → Import V6 layout JSON, select the generated file, review previews, then choose Save as new theme. Assignment is separate.
+
+## Story grids and advertising
+
+Use the article example in responsive.json. Set balanced to true and fill_ad to true on a stories grid to allow one compatible ad when the last row lacks exactly one story. Four columns with seven stories can show seven stories and an ad. Five or six stories show one complete row. Without an eligible ad the incomplete row disappears. Use fill_ad false to suppress the filler or balanced false to retain partial rows. A single column keeps all stories.
+
+Set fit_aside and include_comments on the article frame to fit whole sidebar cards alongside the article and comments. Leave space after the first card for automatic sidebar advertising. Verify short and long articles and stacked mobile layouts. Check the measured shape and sibling position at each width before choosing a dedicated native ad slot. Avoid duplicating automatic placements or importing source creatives. Site settings and inventory control delivery. These options require a Studio reader that supports them.
