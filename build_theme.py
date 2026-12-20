@@ -50,14 +50,90 @@ def interactions(value, kind):
     return json.dumps(result, ensure_ascii=False, separators=(",",":"))
 
 
+SLOTS = ("home", "article", "section", "tag", "page", "missing", "toc", "sitemap")
+PARTS = set("card topic headline summary photo metadata date action heading image link title copy time links brand input button caption label".split())
+FIELDS = set("category photo headline date metadata summary action".split())
+DEVICES = {"desktop": "", "tablet": "tablet-", "mobile": "mobile-"}
+TOKENS = {
+    "display": "block none grid flex inline-block inline-flex",
+    "text-align": "left center right",
+    "flex-direction": "row column row-reverse column-reverse",
+    "flex-wrap": "wrap nowrap",
+    "justify-content": "start center end space-around space-between",
+    "align-items": "start center end stretch",
+    "font-family": "serif sans system mono",
+    "text-decoration": "underline none",
+    "text-transform": "none capitalize uppercase lowercase",
+    "box-shadow": "none soft raised",
+}
+BOUNDS = {k: (0, 320) for k in "gap padding padding-inline padding-block margin-bottom font-size order border-radius height block-min-height".split()}
+BOUNDS.update({"grid-template-columns": (1,6), "width": (1,100), "max-width": (1,100),
+               "border-width": (0,32), "border-top-width": (0,32), "line-percent": (80,300),
+               "offset-x": (0,64), "offset-y": (0,64), "slant": (0,30)})
+
+
+def write_styles(props, spec, part=""):
+    for device, pre in DEVICES.items():
+        styles = spec.get(device, {})
+        require(isinstance(styles, dict), "Use an object for device styles")
+        for key, value in styles.items():
+            if key in ("color","background-color","border-color","hover-color","hover-background-color"):
+                require(isinstance(value, str) and re.fullmatch("#[a-fA-F0-9]{6}", value), "Invalid colour")
+            elif key in TOKENS:
+                require(value in TOKENS[key].split(), "Invalid " + key)
+            elif key == "font-weight":
+                require(type(value) is int and value in range(400,901,100), "Invalid weight")
+            elif key == "tracks":
+                require(isinstance(value,list) and 1<=len(value)<=6 and all(type(i) is int and 1<=i<=9999 for i in value), "Use 1 to 6 positive track weights")
+                value = " ".join(map(str,value))
+            elif key == "aspect-ratio":
+                require(isinstance(value,str) and re.fullmatch(r"[1-9][0-9]{0,3}/[1-9][0-9]{0,3}",value), "Use width/height")
+            else:
+                require(key in BOUNDS and (key!="slant" or part=="topic") and (not part or key!="block-min-height"), "Unsupported style "+key)
+                low, high = BOUNDS[key]
+                require(type(value) is int and low<=value<=high, "Invalid "+key)
+            props["studio-"+pre+("part-"+part+"-" if part else "")+key] = str(value)
+
+
+def container_rules(rows):
+    require(isinstance(rows,list) and 1<=len(rows)<=12, "Supply responsive widths")
+    last = -1
+    result = []
+    for row in rows:
+        require(isinstance(row,list) and len(row)==3 and all(type(n) is int for n in row), "Use [minimum viewport, outer width, inset]")
+        start, width, pad = row
+        require(last<start<=4096 and (last>=0 or start==0) and (width==0 or 320<=width<=3840) and 0<=pad<=160, "Invalid container or breakpoint")
+        result.append(f"{start}:{width}:{pad}")
+        last = start
+    return ",".join(result)
+
+
+def descendants(nodes):
+    for node in nodes:
+        yield node
+        for children in node.get("zones",{}).values():
+            yield from descendants(children)
+
+
 def build(recipe):
-    require(isinstance(recipe, dict) and set(recipe) <= {"frames", "regions", "name", "header", "home", "section", "action", "measure", "masthead", "article_fields", "article_spacing", "footer", "footer_only", "article_elements"}, "Unknown recipe fields")
+    require(isinstance(recipe, dict) and set(recipe) <= {"banner_position", "container", "shared", "coverage", "frames", "regions", "name", "header", "home", "section", "action", "measure", "masthead", "article_fields", "article_spacing", "footer", "footer_only", "article_elements"}, "Unknown recipe fields")
     name = recipe.get("name")
     require(isinstance(name, str) and 0 < len(name.strip()) <= 80, "Use a design name of 1 to 80 characters")
     slug = re.sub("[^a-z0-9]+", "-", name.lower()).strip("-")[:40] or "publication"
     variant = recipe.get("header")
-    require(variant in FAMILIES, "Choose cnn, reuters-v2 or nbc-news")
-    family = FAMILIES[variant]
+    require(recipe.get("banner_position","below") in ("above","below"),"Invalid header ad position")
+    shared = recipe.get("shared", {})
+    require(isinstance(shared,dict) and set(shared)<={"header","footer"}, "Share only header and footer")
+    measured = variant == "custom"
+    if measured:
+        require("container" in recipe, "Measure the container at each breakpoint")
+        require(set(shared)=={"header","footer"} and shared["header"], "Supply a measured header and footer. Use [] for an absent footer.")
+        require(not any(recipe.get(k) for k in ("footer","footer_only","masthead","home","section")), "Remove legacy presets when using measured layouts")
+        coverage = recipe.get("coverage")
+        require(isinstance(coverage,dict) and set(coverage)==set(SLOTS) and all(v in ("observed","inferred") for v in coverage.values()), "Mark all eight layouts observed or inferred")
+    else:
+        require(variant in FAMILIES, "Choose custom, cnn, reuters-v2 or nbc-news")
+    family = FAMILIES.get(variant,"wire")
     masthead = recipe.get("masthead", {})
     require(isinstance(masthead, dict), "Use an object for masthead settings")
     for key, value in masthead.items():
@@ -99,7 +175,7 @@ def build(recipe):
     regions = recipe.get("regions", {})
     require(isinstance(regions,dict) and set(regions) <= set("home article section tag page missing toc sitemap".split()), "Invalid layout slot")
     layouts = {}
-    for slot in ("home", "article", "section", "tag", "page", "missing", "toc", "sitemap"):
+    for slot in SLOTS:
         prefix = slug + "-" + slot
         serial = 0
 
@@ -117,11 +193,15 @@ def build(recipe):
 
         frame = node("PageFrame", frame="beams")
         settings = frames.get(slot,{})
-        require(isinstance(settings,dict) and set(settings)<={"width","aside","aside_percent","main_max_px","fit_aside","include_comments"},"Invalid frame options")
+        require(isinstance(settings,dict) and set(settings)<={"container","pagination","width","aside","aside_percent","main_max_px","fit_aside","include_comments"},"Invalid frame options")
         for key, prop in (("fit_aside","aside-fit"),("include_comments","aside-comments")):
             if key in settings:
                 require(slot == "article" and type(settings[key]) is bool, "Use a boolean on the article frame")
                 frame["props"][prop] = "1" if settings[key] else "0"
+        if "container" in settings or "container" in recipe:
+            frame["props"]["studio-container"] = container_rules(settings.get("container", recipe.get("container")))
+        if "pagination" in settings:
+            require(slot in ("section","home") and type(settings["pagination"]) is bool, "Pagination requires a home or section feed")
         if "width" in settings:
             require(settings["width"] in ("reading","desktop","wide","fluid"),"Unknown frame width")
             frame["props"]["studio-frame-cap"]=settings["width"]
@@ -141,6 +221,14 @@ def build(recipe):
                             title_place="with-logo", button="button-" + family, **masthead)],
             "footer": [node("Footer", text="Footer", letterbox="letterbox-" + family)],
         }
+        if measured:
+            zones["header"] = [node("Header",text="Header")]
+            zones["footer"] = [node("Footer",text="Footer")]
+            require(isinstance(regions.get(slot),dict) and regions[slot].get("body"), "Compose the body for " + slot)
+
+        if "banner_position" in recipe:
+            zones["header"][0]["props"]["banner-position"]=recipe["banner_position"]
+
         def element(item, sources, binding):
             require(isinstance(item, dict) and set(item) <= {"tag", "source", "text", "href", "button", "mailbox"}, "Invalid element")
             tag, source = item.get("tag", "p"), item.get("source", "")
@@ -204,6 +292,7 @@ def build(recipe):
         require(isinstance(overrides, dict) and set(overrides) <= {
             "header", "before-main", "aside-start", "body", "aside-end", "after-main", "footer"
         }, "Unknown frame region")
+        overrides = {**shared, **overrides}
         cursor = 0
 
         def component(spec, depth=0):
@@ -212,12 +301,12 @@ def build(recipe):
             kind = spec.get("type")
             options = {
                 "group": {"children", "match"}, "video": {"children"},
-                "stories": {"layout", "heading", "count", "columns", "balanced", "suggested", "fill_ad"},
-                "text": {"element"}, "ad": {"slot"}, "logo": set(), "navigation": set(),
+                "stories": {"fields", "side", "layout", "heading", "count", "columns", "balanced", "suggested", "fill_ad"},
+                "text": {"element"}, "ad": {"slot"}, "logo": set(), "navigation": {"mode"}, "copyright": set(), "date": set(), "search-link": set(), "listing-title": set(),
                 "article": set(), "title": set(), "content": set(), "comments": set(),
                 "links": set(), "search": set(), "letterbox": set(),
             }
-            require(kind in options and set(spec) <= options[kind] | {"interactions", "type", "name", "desktop", "tablet", "mobile"}, "Invalid component or options")
+            require(kind in options and set(spec) <= options[kind] | {"breakpoints", "parts", "interactions", "type", "name", "desktop", "tablet", "mobile"}, "Invalid component or options")
             label = spec.get("name", kind.title())
             require(isinstance(label, str) and 0 < len(label.strip()) <= 80, "Name the layer")
             if kind in ("group", "video"):
@@ -238,6 +327,14 @@ def build(recipe):
                 require(style in COUNTS and type(count) is int and 1 <= count <= 12 and cursor+count <= 60, "Invalid story group")
                 require(isinstance(heading, str) and len(heading) <= 90, "Invalid heading")
                 block = stories(style, count, cursor, heading)
+                if "fields" in spec:
+                    order = spec["fields"]
+                    require(style=="grid" and isinstance(order,list) and all(isinstance(x,str) and x in FIELDS for x in order)
+                            and "headline" in order and len(order)==len(set(order)) and not ("date" in order and "metadata" in order), "Invalid card fields")
+                    block["props"]["card-fields"] = ",".join(order)
+                if "side" in spec:
+                    require(spec["side"] in ("left","right") and "photo" in spec.get("fields",[]), "Place a photo beside the text")
+                    block["props"]["card-side"]=spec["side"]
                 if "fill_ad" in spec:
                     require(style == "grid" and type(spec["fill_ad"]) is bool, "Use a boolean on a grid")
                     block["props"]["grid-fill-ad"] = "1" if spec["fill_ad"] else "0"
@@ -257,12 +354,18 @@ def build(recipe):
                     require("columns" not in spec and "balanced" not in spec, "Columns require a grid")
             elif kind == "text":
                 public = {"name","domain","url","description","language","newsletter","email"}
-                block = element(spec.get("element"), allowed if slot=="article" else public, "article-" if slot=="article" else "public-")
+                block = element(spec.get("element"), allowed if slot=="article" and region not in shared_regions else public, "article-" if slot=="article" and region not in shared_regions else "public-")
             elif kind == "ad":
                 require(spec.get("slot") in ("horizontal","vertical","square","card","pair","carousel"), "Choose a native ad placement")
                 block = node("AdSlot", **{"ad-behavior":spec["slot"]})
-            elif kind in ("logo","navigation"):
+            elif kind=="listing-title":
+                require(slot in ("tag","section"), "Use a listing title on a tag or section")
+                block=node("BoundText",bind=kind)
+            elif kind in ("logo","navigation","search-link","date","copyright"):
                 block = node("BoundText", bind="site-"+kind)
+                if "mode" in spec:
+                    require(spec["mode"] in ("drawer","categories","pages"),"Invalid navigation mode")
+                    block["props"]["navigation-mode"]=spec["mode"]
             else:
                 require(kind not in ("article","comments") or slot=="article", "Use on article only")
                 require(kind not in ("title","content") or slot=="page", "Use on page only")
@@ -277,29 +380,21 @@ def build(recipe):
                 props["interactions"]=interactions(spec["interactions"],kind)
                 if any(item.get("action")=="carousel" for item in spec["interactions"].values()):
                     require(kind=="group" and len(children)>=2 or kind=="stories" and style=="grid","Provide multiple slides or a grid")
-            for device, pre in (("desktop",""),("tablet","tablet-"),("mobile","mobile-")):
-                styles = spec.get(device, {})
-                require(isinstance(styles, dict), "Use an object for device styles")
-                for key, value in styles.items():
-                    if key in ("color","background-color","border-color"):
-                        require(isinstance(value,str) and re.fullmatch("#[a-fA-F0-9]{6}",value), "Invalid colour")
-                    elif key == "display":
-                        require(value in ("block","none","grid","flex","inline-block","inline-flex"), "Invalid display")
-                    elif key == "text-align":
-                        require(value in ("left","center","right"), "Invalid alignment")
-                    elif key == "flex-direction":
-                        require(value in ("row","column","row-reverse","column-reverse"), "Invalid direction")
-                    elif key == "justify-content":
-                        require(value in ("start","center","end","space-around","space-between"), "Invalid justification")
-                    elif key == "font-weight":
-                        require(type(value) is int and value in range(400,901,100), "Invalid weight")
-                    else:
-                        limits = {"grid-template-columns":6, "width":100, "max-width":100, "border-width":32}
-                        require(key in limits or key in ("gap","padding","padding-inline","padding-block","margin-bottom","font-size","order","border-radius"), "Unsupported style")
-                        require(type(value) is int and (1 if key in limits else 0)<=value<=limits.get(key,320), "Invalid size")
-                    props["studio-"+pre+key] = str(value)
+            if "breakpoints" in spec:
+                bp=spec["breakpoints"]
+                require(isinstance(bp,list) and len(bp)==2 and all(type(n) is int for n in bp) and
+                        320<=bp[0]<=900 and 601<=bp[1]<=1600 and bp[0]<bp[1], "Use [mobile max, tablet max]")
+                props["studio-mobile-max"],props["studio-tablet-max"]=map(str,bp)
+            write_styles(props,spec)
+            parts=spec.get("parts",{})
+            require(isinstance(parts,dict), "Use a part map")
+            for part, styles in parts.items():
+                require((part in PARTS or kind=="article" and part.startswith("article") and part[7:] in allowed)
+                        and isinstance(styles,dict) and set(styles)<=set(DEVICES), "Unsupported component part "+part)
+                write_styles(props,styles,part)
             return block
 
+        shared_regions = ("header","footer")
         for region in ("header","before-main","aside-start","body","aside-end","after-main","footer"):
             if region not in overrides:
                 continue
@@ -312,6 +407,17 @@ def build(recipe):
                 shell["zones"] = {"after":parts}
             else:
                 zones[region] = parts
+        if measured:
+            body_nodes=list(descendants(zones["body"]))
+            types=[b["type"] for b in body_nodes]
+            if slot=="article":
+                require(types.count("ArticleBody")==1 and "content" in fields, "Keep the full article")
+            if slot=="page":
+                require("PageContent" in types, "Keep the site page content")
+            if slot in ("toc","sitemap"):
+                require("PageLinks" in types,"Keep the page links")
+            if slot in ("home","section","tag"):
+                require("StoryList" in types, "Missing feed on "+slot)
         if slot == "article" and overrides:
             frame["props"]["suggestions-editable"] = "1"
         if "body" in overrides:
@@ -321,7 +427,11 @@ def build(recipe):
                 frame["props"]["story_budget"] = str(cursor)
         layouts[slot] = dict(id="studio-" + prefix, name=name.strip(), scope="page", kind=slot,
                              locked=False, permanent=False, detached=True, studio_copy=True, content=[frame])
-    return {"version": 1, "layouts": layouts}
+        if settings.get("pagination"):
+            layouts[slot]["show_pagination"]=True
+    doc = {"version": 1, "layouts": layouts}
+    require(len(json.dumps(doc,ensure_ascii=False,indent=2).encode()) < 4*1024*1024, "Theme exceeds 4 MB")
+    return doc
 
 
 if __name__ == "__main__":

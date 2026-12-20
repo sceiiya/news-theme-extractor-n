@@ -102,3 +102,57 @@ class ThemeTests(unittest.TestCase):
                         dict(article_spacing={"mobile-padding-inline":-1})]:
             with self.assertRaises(ValueError):
                 build(dict(RECIPE, **invalid))
+
+
+class MeasuredTests(unittest.TestCase):
+    def setUp(self):
+        self.recipe = json.loads((ROOT / "measured.json").read_text())
+
+    def test_measured(self):
+        from build_theme import descendants
+        layouts = build(self.recipe)["layouts"]
+        self.assertEqual(set(layouts), set(self.recipe["coverage"]))
+        ids=set()
+        for slot, layout in layouts.items():
+            frame=layout["content"][0]
+            self.assertEqual(frame["props"]["studio-container"],"0:0:15,768:720:15,992:960:15,1200:1140:15,1900:1610:15")
+            footer=frame["zones"]["footer"][0]
+            self.assertEqual(footer["props"]["mantle-mode"],"custom-only")
+            self.assertNotIn("public-email", json.dumps(footer))
+            self.assertNotIn("Home", json.dumps(footer))
+            self.assertNotIn("letterbox", json.dumps(footer))
+            self.assertNotIn("reuters", json.dumps(frame))
+            for block in descendants([frame]):
+                props=block["props"]
+                self.assertTrue(all(isinstance(v,str) for v in props.values()))
+                self.assertNotIn(props["id"],ids)
+                ids.add(props["id"])
+        home=layouts["home"]["content"][0]
+        self.assertEqual(home["props"]["story_budget"],"40")
+        lead=home["zones"]["body"][0]["zones"]["content"][0]["props"]
+        self.assertEqual(lead["studio-part-topic-slant"],"20")
+        self.assertEqual(lead["studio-part-photo-offset-x"],"10")
+        self.assertEqual(lead["studio-mobile-part-headline-font-size"],"24")
+
+    def test_no_unmeasured_fallback(self):
+        for patch in [dict(container=[]),dict(container=[[0,0,15],[0,0,32]]),dict(coverage={}),dict(shared={}),dict(regions={}),dict(footer=[{"source":"email"}])]:
+            with self.assertRaises(ValueError):
+                build(dict(self.recipe,**patch))
+
+    def test_unsafe_style(self):
+        lead=self.recipe["regions"]["home"]["body"][0]["children"][0]
+        for bad in [{"offset-x":999},{"font-family":"url(x)"},{"tracks":[0,2]},{"aspect-ratio":"5/0"},{"color":"#abc;display:none"}]:
+            lead["desktop"]=bad
+            with self.assertRaises(ValueError):
+                build(self.recipe)
+
+    def test_compare(self):
+        from compare import compare
+        a={"width":390,"footer":dict(email=False,home=False,signup=False),
+           "blocks":[dict(box=[15,100,360,200],borders=[["3px","solid","red"]]*4)]}
+        b=json.loads(json.dumps(a))
+        self.assertFalse(compare(a,b,{"photo":[0,0]}))
+        b["blocks"][0]["box"][0]=0
+        b["blocks"][0]["borders"][0][0]="0px"
+        b["footer"]["email"]=True
+        self.assertEqual(len(compare(a,b,{"photo":[0,0]})),3)

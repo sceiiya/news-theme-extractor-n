@@ -4,9 +4,15 @@ Turn a news website URL, screenshots or both into an editable Studio V6 theme. Y
 
 [Download the skill ZIP](https://github.com/sceiiya/news-theme-extractor-n/releases/latest/download/news-theme-extractor-n.zip) · [Download an example theme](https://github.com/sceiiya/news-theme-extractor-n/releases/latest/download/harbor-dispatch.v6.json) · [Read the skill](SKILL.md)
 
+## Measured layouts in 1.5
+
+**Compatibility** Measured themes need a Studio reader that supports responsive containers and composed cards. Check support before importing. Use the legacy preset recipe for older installations.
+
+Run `python3 build_theme.py measured.json my-theme.v6.json` to build the eight-layout example. Use `python3 -m unittest` to run the offline tests. The [measurement guide](SKILL.md#compose-without-defaults) explains how to replace the example with a new site’s layout.
+
 ## Install with an AI assistant
 
-> Install the news-theme-extractor-n skill (Templater) from https://github.com/sceiiya/news-theme-extractor-n in my personal skills. Review the files first. Keep SKILL.md, build_theme.py, measure.js, responsive.json, recipe.json and harbor-dispatch.v6.json together in news-theme-extractor-n. If you cannot install skills here, use the instructions for this conversation and tell me how to save them. Whenever I send V6 and a URL or screenshots, return the finished theme as a downloadable .v6.json attachment.
+> Install the news-theme-extractor-n skill (Templater) from https://github.com/sceiiya/news-theme-extractor-n in my personal skills. Review the files first. Keep SKILL.md, build_theme.py, measure.js, compare.py, measured.json, responsive.json, recipe.json and harbor-dispatch.v6.json together in news-theme-extractor-n. If you cannot install skills here, use the instructions for this conversation and tell me how to save them. Whenever I send V6 and a URL or screenshots, return the finished theme as a downloadable .v6.json attachment.
 
 Use a chat with file generation enabled for a direct download. A repository link alone cannot enable tools or persistent installation in every AI.
 
@@ -23,7 +29,7 @@ Download the skill ZIP and extract the **news-theme-extractor-n** folder. Review
 - **ChatGPT** — Where Skills is enabled, use Skills → Add → Upload from your computer with the skill package in the format your workspace accepts. Alternatively, paste SKILL.md into a conversation and attach the sample theme and recipe. Include build_theme.py if your environment supports Python. [OpenAI skills guide](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
 - **Gemini** — Create a Gem named Templater. Paste the body of SKILL.md into Instructions. Add the example JSON and recipe as knowledge if supported. Save the Gem. You can also paste the instructions in a chat. [Google Gem guide](https://support.google.com/gemini/answer/15235603?hl=en)
 - **Agents that discover SKILL.md** — Place the renamed folder in your agent's configured skills directory and reload. Ask for V6 followed by the link.
-- **Without an AI runtime** — Edit a copy of recipe.json, then run the command below inside the extracted folder with Python 3.8 or newer. The builder works offline. The AI or a person analyzes the reference and chooses the recipe.
+- **Without an AI runtime** — Edit a copy of measured.json or the legacy recipe.json, then run the command below inside the extracted folder with Python 3.8 or newer. The builder works offline. The AI or a person analyzes the reference and chooses the recipe.
 
 ```sh
 python3 build_theme.py recipe.json my-theme.v6.json
@@ -33,7 +39,7 @@ python3 build_theme.py recipe.json my-theme.v6.json
 
 Choose Templates → Import theme → Import V6 layout JSON. Select the **.v6.json** file, review the result and choose Save as new theme. Keep the original as a separate version. Assign the design separately when ready. The ZIP and recipe are setup files.
 
-The included generator uses three header families and 23 native story layouts. It creates home, article, section, tag, shared page, missing page, contents and sitemap layouts. It requires a Studio runtime with the Reuters V2, CNN and NBC News presets. It cannot guarantee an exact match or add custom renderers. Test responsiveness and check the output before publishing. The example uses no external assets, tokens or embedded scripts.
+The default measured workflow uses editable headers, footers, responsive containers and story parts across eight layouts. See [the example recipe](measured.json) and [verification steps](SKILL.md#verify-and-deliver). This requires a compatible Studio reader. The legacy preset path uses three header families and 23 native story layouts. It creates home, article, section, tag, shared page, missing page, contents and sitemap layouts. It requires a Studio runtime with the Reuters V2, CNN and NBC News presets. It cannot guarantee an exact match or add custom renderers. Test responsiveness and check the output before publishing. The example uses no external assets, tokens or embedded scripts.
 
 
 ## Article and footer examples

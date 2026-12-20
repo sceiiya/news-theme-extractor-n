@@ -1,0 +1,2283 @@
+{
+  "name": "One News Study v2",
+  "header": "custom",
+  "banner_position": "below",
+  "container": [
+    [
+      0,
+      0,
+      15
+    ],
+    [
+      768,
+      720,
+      15
+    ],
+    [
+      992,
+      960,
+      15
+    ],
+    [
+      1200,
+      1140,
+      15
+    ],
+    [
+      1900,
+      1610,
+      15
+    ]
+  ],
+  "coverage": {
+    "home": "observed",
+    "section": "observed",
+    "tag": "inferred",
+    "article": "observed",
+    "page": "observed",
+    "missing": "inferred",
+    "toc": "inferred",
+    "sitemap": "inferred"
+  },
+  "shared": {
+    "header": [
+      {
+        "type": "group",
+        "name": "Network strip",
+        "children": [
+          {
+            "type": "text",
+            "element": {
+              "source": "name",
+              "tag": "strong"
+            }
+          },
+          {
+            "type": "text",
+            "element": {
+              "source": "domain",
+              "tag": "span"
+            },
+            "desktop": {
+              "color": "#1b4991"
+            }
+          }
+        ],
+        "desktop": {
+          "display": "flex",
+          "align-items": "center",
+          "gap": 24,
+          "font-size": 14,
+          "color": "#444444",
+          "block-min-height": 35,
+          "flex-wrap": "wrap",
+          "font-family": "sans"
+        },
+        "mobile": {
+          "gap": 8,
+          "font-size": 12
+        }
+      },
+      {
+        "type": "group",
+        "name": "Masthead",
+        "children": [
+          {
+            "type": "logo",
+            "desktop": {
+              "font-size": 21,
+              "font-weight": 800,
+              "color": "#1b4991",
+              "padding": 12,
+              "box-shadow": "soft",
+              "background-color": "#ffffff",
+              "text-decoration": "none"
+            },
+            "mobile": {
+              "font-size": 16,
+              "padding": 6
+            }
+          },
+          {
+            "type": "text",
+            "element": {
+              "text": "Today’s News Explained",
+              "tag": "span"
+            },
+            "desktop": {
+              "font-size": 12,
+              "font-weight": 600
+            },
+            "tablet": {
+              "display": "none"
+            }
+          },
+          {
+            "type": "date",
+            "desktop": {
+              "font-size": 14
+            },
+            "mobile": {
+              "display": "none"
+            }
+          },
+          {
+            "type": "search-link"
+          },
+          {
+            "type": "navigation",
+            "mode": "drawer"
+          }
+        ],
+        "desktop": {
+          "display": "flex",
+          "justify-content": "space-between",
+          "align-items": "center",
+          "block-min-height": 80,
+          "color": "#1b4991",
+          "gap": 16,
+          "font-family": "sans"
+        },
+        "mobile": {
+          "gap": 4
+        }
+      }
+    ],
+    "footer": [
+      {
+        "type": "group",
+        "name": "Footer links",
+        "children": [
+          {
+            "type": "group",
+            "name": "Publication",
+            "children": [
+              {
+                "type": "logo"
+              },
+              {
+                "type": "copyright"
+              }
+            ],
+            "desktop": {
+              "text-align": "center",
+              "gap": 12,
+              "color": "#1b4991",
+              "font-weight": 700
+            }
+          },
+          {
+            "type": "navigation",
+            "mode": "categories"
+          },
+          {
+            "type": "navigation",
+            "mode": "pages"
+          }
+        ],
+        "desktop": {
+          "display": "grid",
+          "tracks": [
+            1,
+            1,
+            2
+          ],
+          "gap": 30,
+          "align-items": "start",
+          "padding-block": 40,
+          "font-family": "sans",
+          "font-size": 14
+        },
+        "mobile": {
+          "display": "grid",
+          "tracks": [
+            1
+          ],
+          "gap": 24,
+          "align-items": "start"
+        },
+        "parts": {
+          "link": {
+            "desktop": {
+              "text-decoration": "none",
+              "color": "#333333",
+              "hover-color": "#1b4991"
+            }
+          }
+        }
+      },
+      {
+        "type": "group",
+        "name": "Network links",
+        "children": [
+          {
+            "type": "text",
+            "element": {
+              "source": "name",
+              "tag": "strong"
+            }
+          },
+          {
+            "type": "text",
+            "element": {
+              "source": "domain",
+              "tag": "span"
+            }
+          }
+        ],
+        "desktop": {
+          "border-top-width": 1,
+          "border-color": "#cccccc",
+          "display": "flex",
+          "gap": 20,
+          "flex-wrap": "wrap",
+          "font-size": 14,
+          "color": "#1b4991",
+          "padding-block": 10
+        }
+      }
+    ]
+  },
+  "regions": {
+    "home": {
+      "body": [
+        {
+          "type": "group",
+          "name": "Opening stories",
+          "children": [
+            {
+              "type": "stories",
+              "name": "Lead with photo below",
+              "count": 1,
+              "fields": [
+                "category",
+                "headline",
+                "date",
+                "summary",
+                "photo"
+              ],
+              "columns": [
+                1,
+                1,
+                1
+              ],
+              "balanced": false,
+              "fill_ad": false,
+              "desktop": {
+                "gap": 30
+              },
+              "parts": {
+                "headline": {
+                  "desktop": {
+                    "font-family": "serif",
+                    "font-weight": 700,
+                    "line-percent": 120,
+                    "color": "#333333",
+                    "font-size": 48,
+                    "margin-bottom": 0
+                  },
+                  "mobile": {
+                    "font-size": 24
+                  }
+                },
+                "card": {
+                  "desktop": {
+                    "gap": 15
+                  },
+                  "mobile": {
+                    "gap": 10
+                  }
+                },
+                "date": {
+                  "desktop": {
+                    "color": "#1b4991",
+                    "font-size": 13,
+                    "font-weight": 400,
+                    "font-family": "sans"
+                  }
+                },
+                "summary": {
+                  "desktop": {
+                    "font-family": "sans",
+                    "font-size": 16,
+                    "color": "#333333",
+                    "line-percent": 140
+                  }
+                },
+                "topic": {
+                  "desktop": {
+                    "font-family": "sans",
+                    "font-weight": 600,
+                    "font-size": 13,
+                    "padding-inline": 15,
+                    "padding-block": 4,
+                    "border-width": 3,
+                    "border-color": "#ab0f23",
+                    "border-radius": 10,
+                    "background-color": "#ffffff",
+                    "color": "#000000",
+                    "slant": 20
+                  }
+                },
+                "photo": {
+                  "desktop": {
+                    "offset-x": 10,
+                    "offset-y": 10,
+                    "background-color": "#697496",
+                    "border-radius": 10,
+                    "aspect-ratio": "540/178"
+                  },
+                  "mobile": {
+                    "aspect-ratio": "360/121"
+                  }
+                },
+                "image": {
+                  "desktop": {
+                    "border-radius": 10
+                  }
+                }
+              }
+            },
+            {
+              "type": "stories",
+              "name": "Supporting headlines",
+              "count": 4,
+              "fields": [
+                "category",
+                "headline",
+                "date"
+              ],
+              "columns": [
+                2,
+                2,
+                1
+              ],
+              "balanced": false,
+              "fill_ad": false,
+              "desktop": {
+                "gap": 30
+              },
+              "parts": {
+                "headline": {
+                  "desktop": {
+                    "font-family": "serif",
+                    "font-weight": 700,
+                    "line-percent": 120,
+                    "color": "#333333",
+                    "font-size": 19,
+                    "margin-bottom": 0
+                  },
+                  "mobile": {
+                    "font-size": 19
+                  }
+                },
+                "card": {
+                  "desktop": {
+                    "gap": 10
+                  }
+                },
+                "date": {
+                  "desktop": {
+                    "color": "#1b4991",
+                    "font-size": 13,
+                    "font-weight": 400,
+                    "font-family": "sans"
+                  }
+                },
+                "summary": {
+                  "desktop": {
+                    "font-family": "sans",
+                    "font-size": 16,
+                    "color": "#333333",
+                    "line-percent": 140
+                  }
+                },
+                "topic": {
+                  "desktop": {
+                    "font-family": "sans",
+                    "font-weight": 600,
+                    "font-size": 13,
+                    "padding-inline": 15,
+                    "padding-block": 4,
+                    "border-width": 3,
+                    "border-color": "#ab0f23",
+                    "border-radius": 10,
+                    "background-color": "#ffffff",
+                    "color": "#000000",
+                    "slant": 20
+                  }
+                }
+              }
+            }
+          ],
+          "desktop": {
+            "display": "grid",
+            "tracks": [
+              1,
+              1
+            ],
+            "gap": 30,
+            "align-items": "start",
+            "margin-bottom": 0,
+            "padding-block": 79
+          },
+          "mobile": {
+            "display": "grid",
+            "tracks": [
+              1
+            ],
+            "gap": 24,
+            "align-items": "start",
+            "padding-block": 77
+          },
+          "tablet": {
+            "display": "grid",
+            "tracks": [
+              1
+            ],
+            "gap": 24,
+            "align-items": "start"
+          },
+          "breakpoints": [
+            600,
+            991
+          ]
+        },
+        {
+          "type": "group",
+          "name": "Topics and feed",
+          "children": [
+            {
+              "type": "group",
+              "name": "Topic columns",
+              "children": [
+                {
+                  "type": "group",
+                  "name": "Topic 1",
+                  "children": [
+                    {
+                      "type": "stories",
+                      "name": "Section lead",
+                      "count": 1,
+                      "fields": [
+                        "category",
+                        "photo",
+                        "headline",
+                        "date"
+                      ],
+                      "columns": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "balanced": false,
+                      "fill_ad": false,
+                      "desktop": {
+                        "gap": 30
+                      },
+                      "parts": {
+                        "headline": {
+                          "desktop": {
+                            "font-family": "serif",
+                            "font-weight": 700,
+                            "line-percent": 120,
+                            "color": "#333333",
+                            "font-size": 18,
+                            "margin-bottom": 0
+                          },
+                          "mobile": {
+                            "font-size": 18
+                          }
+                        },
+                        "card": {
+                          "desktop": {
+                            "gap": 18
+                          }
+                        },
+                        "date": {
+                          "desktop": {
+                            "color": "#1b4991",
+                            "font-size": 13,
+                            "font-weight": 400,
+                            "font-family": "sans"
+                          }
+                        },
+                        "summary": {
+                          "desktop": {
+                            "font-family": "sans",
+                            "font-size": 16,
+                            "color": "#333333",
+                            "line-percent": 140
+                          }
+                        },
+                        "topic": {
+                          "desktop": {
+                            "font-family": "sans",
+                            "font-weight": 600,
+                            "font-size": 13,
+                            "padding-inline": 15,
+                            "padding-block": 4,
+                            "border-width": 3,
+                            "border-color": "#ab0f23",
+                            "border-radius": 10,
+                            "background-color": "#ffffff",
+                            "color": "#000000",
+                            "slant": 20
+                          }
+                        },
+                        "photo": {
+                          "desktop": {
+                            "offset-x": 10,
+                            "offset-y": 10,
+                            "background-color": "#697496",
+                            "border-radius": 10,
+                            "aspect-ratio": "340/216"
+                          }
+                        },
+                        "image": {
+                          "desktop": {
+                            "border-radius": 10
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "stories",
+                      "name": "More headlines",
+                      "count": 4,
+                      "fields": [
+                        "headline"
+                      ],
+                      "columns": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "balanced": false,
+                      "fill_ad": false,
+                      "desktop": {
+                        "gap": 15,
+                        "border-top-width": 1,
+                        "border-color": "#cecece",
+                        "padding-block": 10
+                      },
+                      "parts": {
+                        "headline": {
+                          "desktop": {
+                            "font-family": "sans",
+                            "line-percent": 150,
+                            "text-decoration": "underline",
+                            "font-weight": 400,
+                            "font-size": 14,
+                            "color": "#1b4991"
+                          }
+                        },
+                        "card": {
+                          "desktop": {
+                            "gap": 12
+                          }
+                        },
+                        "date": {
+                          "desktop": {
+                            "color": "#1b4991",
+                            "font-size": 13,
+                            "font-weight": 400,
+                            "font-family": "sans"
+                          }
+                        },
+                        "summary": {
+                          "desktop": {
+                            "font-family": "sans",
+                            "font-size": 16,
+                            "color": "#333333",
+                            "line-percent": 140
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "desktop": {
+                    "gap": 16
+                  }
+                },
+                {
+                  "type": "group",
+                  "name": "Topic 2",
+                  "children": [
+                    {
+                      "type": "stories",
+                      "name": "Section lead",
+                      "count": 1,
+                      "fields": [
+                        "category",
+                        "photo",
+                        "headline",
+                        "date"
+                      ],
+                      "columns": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "balanced": false,
+                      "fill_ad": false,
+                      "desktop": {
+                        "gap": 30
+                      },
+                      "parts": {
+                        "headline": {
+                          "desktop": {
+                            "font-family": "serif",
+                            "font-weight": 700,
+                            "line-percent": 120,
+                            "color": "#333333",
+                            "font-size": 18,
+                            "margin-bottom": 0
+                          },
+                          "mobile": {
+                            "font-size": 18
+                          }
+                        },
+                        "card": {
+                          "desktop": {
+                            "gap": 18
+                          }
+                        },
+                        "date": {
+                          "desktop": {
+                            "color": "#1b4991",
+                            "font-size": 13,
+                            "font-weight": 400,
+                            "font-family": "sans"
+                          }
+                        },
+                        "summary": {
+                          "desktop": {
+                            "font-family": "sans",
+                            "font-size": 16,
+                            "color": "#333333",
+                            "line-percent": 140
+                          }
+                        },
+                        "topic": {
+                          "desktop": {
+                            "font-family": "sans",
+                            "font-weight": 600,
+                            "font-size": 13,
+                            "padding-inline": 15,
+                            "padding-block": 4,
+                            "border-width": 3,
+                            "border-color": "#ab0f23",
+                            "border-radius": 10,
+                            "background-color": "#ffffff",
+                            "color": "#000000",
+                            "slant": 20
+                          }
+                        },
+                        "photo": {
+                          "desktop": {
+                            "offset-x": 10,
+                            "offset-y": 10,
+                            "background-color": "#697496",
+                            "border-radius": 10,
+                            "aspect-ratio": "340/216"
+                          }
+                        },
+                        "image": {
+                          "desktop": {
+                            "border-radius": 10
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "stories",
+                      "name": "More headlines",
+                      "count": 4,
+                      "fields": [
+                        "headline"
+                      ],
+                      "columns": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "balanced": false,
+                      "fill_ad": false,
+                      "desktop": {
+                        "gap": 15,
+                        "border-top-width": 1,
+                        "border-color": "#cecece",
+                        "padding-block": 10
+                      },
+                      "parts": {
+                        "headline": {
+                          "desktop": {
+                            "font-family": "sans",
+                            "line-percent": 150,
+                            "text-decoration": "underline",
+                            "font-weight": 400,
+                            "font-size": 14,
+                            "color": "#1b4991"
+                          }
+                        },
+                        "card": {
+                          "desktop": {
+                            "gap": 12
+                          }
+                        },
+                        "date": {
+                          "desktop": {
+                            "color": "#1b4991",
+                            "font-size": 13,
+                            "font-weight": 400,
+                            "font-family": "sans"
+                          }
+                        },
+                        "summary": {
+                          "desktop": {
+                            "font-family": "sans",
+                            "font-size": 16,
+                            "color": "#333333",
+                            "line-percent": 140
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "desktop": {
+                    "gap": 16
+                  }
+                },
+                {
+                  "type": "group",
+                  "name": "Topic 3",
+                  "children": [
+                    {
+                      "type": "stories",
+                      "name": "Section lead",
+                      "count": 1,
+                      "fields": [
+                        "category",
+                        "photo",
+                        "headline",
+                        "date"
+                      ],
+                      "columns": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "balanced": false,
+                      "fill_ad": false,
+                      "desktop": {
+                        "gap": 30
+                      },
+                      "parts": {
+                        "headline": {
+                          "desktop": {
+                            "font-family": "serif",
+                            "font-weight": 700,
+                            "line-percent": 120,
+                            "color": "#333333",
+                            "font-size": 18,
+                            "margin-bottom": 0
+                          },
+                          "mobile": {
+                            "font-size": 18
+                          }
+                        },
+                        "card": {
+                          "desktop": {
+                            "gap": 18
+                          }
+                        },
+                        "date": {
+                          "desktop": {
+                            "color": "#1b4991",
+                            "font-size": 13,
+                            "font-weight": 400,
+                            "font-family": "sans"
+                          }
+                        },
+                        "summary": {
+                          "desktop": {
+                            "font-family": "sans",
+                            "font-size": 16,
+                            "color": "#333333",
+                            "line-percent": 140
+                          }
+                        },
+                        "topic": {
+                          "desktop": {
+                            "font-family": "sans",
+                            "font-weight": 600,
+                            "font-size": 13,
+                            "padding-inline": 15,
+                            "padding-block": 4,
+                            "border-width": 3,
+                            "border-color": "#ab0f23",
+                            "border-radius": 10,
+                            "background-color": "#ffffff",
+                            "color": "#000000",
+                            "slant": 20
+                          }
+                        },
+                        "photo": {
+                          "desktop": {
+                            "offset-x": 10,
+                            "offset-y": 10,
+                            "background-color": "#697496",
+                            "border-radius": 10,
+                            "aspect-ratio": "340/216"
+                          }
+                        },
+                        "image": {
+                          "desktop": {
+                            "border-radius": 10
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "stories",
+                      "name": "More headlines",
+                      "count": 4,
+                      "fields": [
+                        "headline"
+                      ],
+                      "columns": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "balanced": false,
+                      "fill_ad": false,
+                      "desktop": {
+                        "gap": 15,
+                        "border-top-width": 1,
+                        "border-color": "#cecece",
+                        "padding-block": 10
+                      },
+                      "parts": {
+                        "headline": {
+                          "desktop": {
+                            "font-family": "sans",
+                            "line-percent": 150,
+                            "text-decoration": "underline",
+                            "font-weight": 400,
+                            "font-size": 14,
+                            "color": "#1b4991"
+                          }
+                        },
+                        "card": {
+                          "desktop": {
+                            "gap": 12
+                          }
+                        },
+                        "date": {
+                          "desktop": {
+                            "color": "#1b4991",
+                            "font-size": 13,
+                            "font-weight": 400,
+                            "font-family": "sans"
+                          }
+                        },
+                        "summary": {
+                          "desktop": {
+                            "font-family": "sans",
+                            "font-size": 16,
+                            "color": "#333333",
+                            "line-percent": 140
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "desktop": {
+                    "gap": 16
+                  }
+                },
+                {
+                  "type": "group",
+                  "name": "Topic 4",
+                  "children": [
+                    {
+                      "type": "stories",
+                      "name": "Section lead",
+                      "count": 1,
+                      "fields": [
+                        "category",
+                        "photo",
+                        "headline",
+                        "date"
+                      ],
+                      "columns": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "balanced": false,
+                      "fill_ad": false,
+                      "desktop": {
+                        "gap": 30
+                      },
+                      "parts": {
+                        "headline": {
+                          "desktop": {
+                            "font-family": "serif",
+                            "font-weight": 700,
+                            "line-percent": 120,
+                            "color": "#333333",
+                            "font-size": 18,
+                            "margin-bottom": 0
+                          },
+                          "mobile": {
+                            "font-size": 18
+                          }
+                        },
+                        "card": {
+                          "desktop": {
+                            "gap": 18
+                          }
+                        },
+                        "date": {
+                          "desktop": {
+                            "color": "#1b4991",
+                            "font-size": 13,
+                            "font-weight": 400,
+                            "font-family": "sans"
+                          }
+                        },
+                        "summary": {
+                          "desktop": {
+                            "font-family": "sans",
+                            "font-size": 16,
+                            "color": "#333333",
+                            "line-percent": 140
+                          }
+                        },
+                        "topic": {
+                          "desktop": {
+                            "font-family": "sans",
+                            "font-weight": 600,
+                            "font-size": 13,
+                            "padding-inline": 15,
+                            "padding-block": 4,
+                            "border-width": 3,
+                            "border-color": "#ab0f23",
+                            "border-radius": 10,
+                            "background-color": "#ffffff",
+                            "color": "#000000",
+                            "slant": 20
+                          }
+                        },
+                        "photo": {
+                          "desktop": {
+                            "offset-x": 10,
+                            "offset-y": 10,
+                            "background-color": "#697496",
+                            "border-radius": 10,
+                            "aspect-ratio": "340/216"
+                          }
+                        },
+                        "image": {
+                          "desktop": {
+                            "border-radius": 10
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "stories",
+                      "name": "More headlines",
+                      "count": 4,
+                      "fields": [
+                        "headline"
+                      ],
+                      "columns": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "balanced": false,
+                      "fill_ad": false,
+                      "desktop": {
+                        "gap": 15,
+                        "border-top-width": 1,
+                        "border-color": "#cecece",
+                        "padding-block": 10
+                      },
+                      "parts": {
+                        "headline": {
+                          "desktop": {
+                            "font-family": "sans",
+                            "line-percent": 150,
+                            "text-decoration": "underline",
+                            "font-weight": 400,
+                            "font-size": 14,
+                            "color": "#1b4991"
+                          }
+                        },
+                        "card": {
+                          "desktop": {
+                            "gap": 12
+                          }
+                        },
+                        "date": {
+                          "desktop": {
+                            "color": "#1b4991",
+                            "font-size": 13,
+                            "font-weight": 400,
+                            "font-family": "sans"
+                          }
+                        },
+                        "summary": {
+                          "desktop": {
+                            "font-family": "sans",
+                            "font-size": 16,
+                            "color": "#333333",
+                            "line-percent": 140
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "desktop": {
+                    "gap": 16
+                  }
+                },
+                {
+                  "type": "group",
+                  "name": "Topic 5",
+                  "children": [
+                    {
+                      "type": "stories",
+                      "name": "Section lead",
+                      "count": 1,
+                      "fields": [
+                        "category",
+                        "photo",
+                        "headline",
+                        "date"
+                      ],
+                      "columns": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "balanced": false,
+                      "fill_ad": false,
+                      "desktop": {
+                        "gap": 30
+                      },
+                      "parts": {
+                        "headline": {
+                          "desktop": {
+                            "font-family": "serif",
+                            "font-weight": 700,
+                            "line-percent": 120,
+                            "color": "#333333",
+                            "font-size": 18,
+                            "margin-bottom": 0
+                          },
+                          "mobile": {
+                            "font-size": 18
+                          }
+                        },
+                        "card": {
+                          "desktop": {
+                            "gap": 18
+                          }
+                        },
+                        "date": {
+                          "desktop": {
+                            "color": "#1b4991",
+                            "font-size": 13,
+                            "font-weight": 400,
+                            "font-family": "sans"
+                          }
+                        },
+                        "summary": {
+                          "desktop": {
+                            "font-family": "sans",
+                            "font-size": 16,
+                            "color": "#333333",
+                            "line-percent": 140
+                          }
+                        },
+                        "topic": {
+                          "desktop": {
+                            "font-family": "sans",
+                            "font-weight": 600,
+                            "font-size": 13,
+                            "padding-inline": 15,
+                            "padding-block": 4,
+                            "border-width": 3,
+                            "border-color": "#ab0f23",
+                            "border-radius": 10,
+                            "background-color": "#ffffff",
+                            "color": "#000000",
+                            "slant": 20
+                          }
+                        },
+                        "photo": {
+                          "desktop": {
+                            "offset-x": 10,
+                            "offset-y": 10,
+                            "background-color": "#697496",
+                            "border-radius": 10,
+                            "aspect-ratio": "340/216"
+                          }
+                        },
+                        "image": {
+                          "desktop": {
+                            "border-radius": 10
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "stories",
+                      "name": "More headlines",
+                      "count": 4,
+                      "fields": [
+                        "headline"
+                      ],
+                      "columns": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "balanced": false,
+                      "fill_ad": false,
+                      "desktop": {
+                        "gap": 15,
+                        "border-top-width": 1,
+                        "border-color": "#cecece",
+                        "padding-block": 10
+                      },
+                      "parts": {
+                        "headline": {
+                          "desktop": {
+                            "font-family": "sans",
+                            "line-percent": 150,
+                            "text-decoration": "underline",
+                            "font-weight": 400,
+                            "font-size": 14,
+                            "color": "#1b4991"
+                          }
+                        },
+                        "card": {
+                          "desktop": {
+                            "gap": 12
+                          }
+                        },
+                        "date": {
+                          "desktop": {
+                            "color": "#1b4991",
+                            "font-size": 13,
+                            "font-weight": 400,
+                            "font-family": "sans"
+                          }
+                        },
+                        "summary": {
+                          "desktop": {
+                            "font-family": "sans",
+                            "font-size": 16,
+                            "color": "#333333",
+                            "line-percent": 140
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "desktop": {
+                    "gap": 16
+                  }
+                },
+                {
+                  "type": "group",
+                  "name": "Topic 6",
+                  "children": [
+                    {
+                      "type": "stories",
+                      "name": "Section lead",
+                      "count": 1,
+                      "fields": [
+                        "category",
+                        "photo",
+                        "headline",
+                        "date"
+                      ],
+                      "columns": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "balanced": false,
+                      "fill_ad": false,
+                      "desktop": {
+                        "gap": 30
+                      },
+                      "parts": {
+                        "headline": {
+                          "desktop": {
+                            "font-family": "serif",
+                            "font-weight": 700,
+                            "line-percent": 120,
+                            "color": "#333333",
+                            "font-size": 18,
+                            "margin-bottom": 0
+                          },
+                          "mobile": {
+                            "font-size": 18
+                          }
+                        },
+                        "card": {
+                          "desktop": {
+                            "gap": 18
+                          }
+                        },
+                        "date": {
+                          "desktop": {
+                            "color": "#1b4991",
+                            "font-size": 13,
+                            "font-weight": 400,
+                            "font-family": "sans"
+                          }
+                        },
+                        "summary": {
+                          "desktop": {
+                            "font-family": "sans",
+                            "font-size": 16,
+                            "color": "#333333",
+                            "line-percent": 140
+                          }
+                        },
+                        "topic": {
+                          "desktop": {
+                            "font-family": "sans",
+                            "font-weight": 600,
+                            "font-size": 13,
+                            "padding-inline": 15,
+                            "padding-block": 4,
+                            "border-width": 3,
+                            "border-color": "#ab0f23",
+                            "border-radius": 10,
+                            "background-color": "#ffffff",
+                            "color": "#000000",
+                            "slant": 20
+                          }
+                        },
+                        "photo": {
+                          "desktop": {
+                            "offset-x": 10,
+                            "offset-y": 10,
+                            "background-color": "#697496",
+                            "border-radius": 10,
+                            "aspect-ratio": "340/216"
+                          }
+                        },
+                        "image": {
+                          "desktop": {
+                            "border-radius": 10
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "stories",
+                      "name": "More headlines",
+                      "count": 4,
+                      "fields": [
+                        "headline"
+                      ],
+                      "columns": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "balanced": false,
+                      "fill_ad": false,
+                      "desktop": {
+                        "gap": 15,
+                        "border-top-width": 1,
+                        "border-color": "#cecece",
+                        "padding-block": 10
+                      },
+                      "parts": {
+                        "headline": {
+                          "desktop": {
+                            "font-family": "sans",
+                            "line-percent": 150,
+                            "text-decoration": "underline",
+                            "font-weight": 400,
+                            "font-size": 14,
+                            "color": "#1b4991"
+                          }
+                        },
+                        "card": {
+                          "desktop": {
+                            "gap": 12
+                          }
+                        },
+                        "date": {
+                          "desktop": {
+                            "color": "#1b4991",
+                            "font-size": 13,
+                            "font-weight": 400,
+                            "font-family": "sans"
+                          }
+                        },
+                        "summary": {
+                          "desktop": {
+                            "font-family": "sans",
+                            "font-size": 16,
+                            "color": "#333333",
+                            "line-percent": 140
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "desktop": {
+                    "gap": 16
+                  }
+                }
+              ],
+              "desktop": {
+                "display": "grid",
+                "tracks": [
+                  1,
+                  1
+                ],
+                "gap": 30,
+                "align-items": "start"
+              },
+              "mobile": {
+                "display": "grid",
+                "tracks": [
+                  1
+                ],
+                "gap": 24,
+                "align-items": "start"
+              },
+              "breakpoints": [
+                767,
+                991
+              ]
+            },
+            {
+              "type": "stories",
+              "name": "Feed",
+              "count": 5,
+              "fields": [
+                "photo",
+                "headline",
+                "summary"
+              ],
+              "columns": [
+                1,
+                1,
+                1
+              ],
+              "balanced": false,
+              "fill_ad": false,
+              "desktop": {
+                "gap": 32,
+                "border-top-width": 5,
+                "border-color": "#1b4991",
+                "padding": 10
+              },
+              "parts": {
+                "headline": {
+                  "desktop": {
+                    "font-family": "sans",
+                    "font-weight": 700,
+                    "text-decoration": "underline",
+                    "font-size": 15,
+                    "color": "#333333",
+                    "line-percent": 145
+                  }
+                },
+                "card": {
+                  "desktop": {
+                    "gap": 10
+                  }
+                },
+                "date": {
+                  "desktop": {
+                    "color": "#1b4991",
+                    "font-size": 13,
+                    "font-weight": 400,
+                    "font-family": "sans"
+                  }
+                },
+                "summary": {
+                  "desktop": {
+                    "font-size": 13,
+                    "line-percent": 140
+                  }
+                },
+                "photo": {
+                  "desktop": {
+                    "aspect-ratio": "32/17"
+                  }
+                },
+                "image": {
+                  "desktop": {
+                    "border-radius": 0
+                  }
+                },
+                "heading": {
+                  "desktop": {
+                    "font-family": "serif",
+                    "font-weight": 700,
+                    "line-percent": 120,
+                    "color": "#333333",
+                    "font-size": 18,
+                    "margin-bottom": 0
+                  },
+                  "mobile": {
+                    "font-size": 18
+                  }
+                }
+              },
+              "heading": "onefeed"
+            }
+          ],
+          "desktop": {
+            "display": "grid",
+            "tracks": [
+              730,
+              350
+            ],
+            "gap": 30,
+            "align-items": "start"
+          },
+          "mobile": {
+            "display": "grid",
+            "tracks": [
+              1
+            ],
+            "gap": 24,
+            "align-items": "start"
+          },
+          "tablet": {
+            "display": "grid",
+            "tracks": [
+              1
+            ],
+            "gap": 24,
+            "align-items": "start"
+          },
+          "breakpoints": [
+            600,
+            991
+          ]
+        }
+      ]
+    },
+    "section": {
+      "body": [
+        {
+          "type": "listing-title",
+          "desktop": {
+            "font-family": "serif",
+            "font-weight": 700,
+            "line-percent": 120,
+            "color": "#333333",
+            "font-size": 65,
+            "margin-bottom": 80,
+            "padding-block": 60
+          },
+          "mobile": {
+            "font-size": 40,
+            "margin-bottom": 40,
+            "padding-block": 30
+          },
+          "name": "Listing title"
+        },
+        {
+          "type": "stories",
+          "name": "Article rows",
+          "count": 12,
+          "fields": [
+            "category",
+            "headline",
+            "date",
+            "summary",
+            "photo"
+          ],
+          "columns": [
+            1,
+            1,
+            1
+          ],
+          "balanced": false,
+          "fill_ad": false,
+          "desktop": {
+            "gap": 30
+          },
+          "parts": {
+            "headline": {
+              "desktop": {
+                "font-family": "serif",
+                "font-weight": 700,
+                "line-percent": 120,
+                "color": "#333333",
+                "font-size": 27,
+                "margin-bottom": 0
+              },
+              "mobile": {
+                "font-size": 24
+              }
+            },
+            "card": {
+              "desktop": {
+                "gap": 30,
+                "tracks": [
+                  730,
+                  350
+                ]
+              },
+              "tablet": {
+                "tracks": [
+                  390,
+                  270
+                ]
+              },
+              "mobile": {
+                "gap": 12
+              }
+            },
+            "date": {
+              "desktop": {
+                "color": "#1b4991",
+                "font-size": 13,
+                "font-weight": 400,
+                "font-family": "sans"
+              }
+            },
+            "summary": {
+              "desktop": {
+                "font-family": "sans",
+                "font-size": 16,
+                "color": "#333333",
+                "line-percent": 140
+              }
+            },
+            "topic": {
+              "desktop": {
+                "font-family": "sans",
+                "font-weight": 600,
+                "font-size": 13,
+                "padding-inline": 15,
+                "padding-block": 4,
+                "border-width": 3,
+                "border-color": "#ab0f23",
+                "border-radius": 10,
+                "background-color": "#ffffff",
+                "color": "#000000",
+                "slant": 20
+              }
+            },
+            "photo": {
+              "desktop": {
+                "offset-x": 10,
+                "offset-y": 10,
+                "background-color": "#697496",
+                "border-radius": 10,
+                "aspect-ratio": "350/253"
+              }
+            },
+            "image": {
+              "desktop": {
+                "border-radius": 10
+              }
+            }
+          },
+          "side": "right",
+          "breakpoints": [
+            767,
+            991
+          ]
+        }
+      ]
+    },
+    "tag": {
+      "body": [
+        {
+          "type": "listing-title",
+          "desktop": {
+            "font-family": "serif",
+            "font-weight": 700,
+            "line-percent": 120,
+            "color": "#333333",
+            "font-size": 65,
+            "margin-bottom": 80,
+            "padding-block": 60
+          },
+          "mobile": {
+            "font-size": 40,
+            "margin-bottom": 40,
+            "padding-block": 30
+          },
+          "name": "Listing title"
+        },
+        {
+          "type": "stories",
+          "name": "Article rows",
+          "count": 12,
+          "fields": [
+            "category",
+            "headline",
+            "date",
+            "summary",
+            "photo"
+          ],
+          "columns": [
+            1,
+            1,
+            1
+          ],
+          "balanced": false,
+          "fill_ad": false,
+          "desktop": {
+            "gap": 30
+          },
+          "parts": {
+            "headline": {
+              "desktop": {
+                "font-family": "serif",
+                "font-weight": 700,
+                "line-percent": 120,
+                "color": "#333333",
+                "font-size": 27,
+                "margin-bottom": 0
+              },
+              "mobile": {
+                "font-size": 24
+              }
+            },
+            "card": {
+              "desktop": {
+                "gap": 30,
+                "tracks": [
+                  730,
+                  350
+                ]
+              },
+              "tablet": {
+                "tracks": [
+                  390,
+                  270
+                ]
+              },
+              "mobile": {
+                "gap": 12
+              }
+            },
+            "date": {
+              "desktop": {
+                "color": "#1b4991",
+                "font-size": 13,
+                "font-weight": 400,
+                "font-family": "sans"
+              }
+            },
+            "summary": {
+              "desktop": {
+                "font-family": "sans",
+                "font-size": 16,
+                "color": "#333333",
+                "line-percent": 140
+              }
+            },
+            "topic": {
+              "desktop": {
+                "font-family": "sans",
+                "font-weight": 600,
+                "font-size": 13,
+                "padding-inline": 15,
+                "padding-block": 4,
+                "border-width": 3,
+                "border-color": "#ab0f23",
+                "border-radius": 10,
+                "background-color": "#ffffff",
+                "color": "#000000",
+                "slant": 20
+              }
+            },
+            "photo": {
+              "desktop": {
+                "offset-x": 10,
+                "offset-y": 10,
+                "background-color": "#697496",
+                "border-radius": 10,
+                "aspect-ratio": "350/253"
+              }
+            },
+            "image": {
+              "desktop": {
+                "border-radius": 10
+              }
+            }
+          },
+          "side": "right",
+          "breakpoints": [
+            767,
+            991
+          ]
+        }
+      ]
+    },
+    "article": {
+      "body": [
+        {
+          "type": "article",
+          "name": "Dynamic story",
+          "parts": {
+            "title": {
+              "desktop": {
+                "font-family": "serif",
+                "font-weight": 700,
+                "line-percent": 120,
+                "color": "#1b4991",
+                "font-size": 48,
+                "margin-bottom": 0
+              },
+              "mobile": {
+                "font-size": 42
+              }
+            },
+            "articledescription": {
+              "desktop": {
+                "font-size": 19,
+                "line-percent": 170,
+                "margin-bottom": 20
+              }
+            },
+            "articledate": {
+              "desktop": {
+                "color": "#1b4991",
+                "font-size": 13,
+                "font-weight": 400
+              }
+            },
+            "articleimage": {
+              "desktop": {
+                "offset-x": 10,
+                "offset-y": 10,
+                "background-color": "#697496",
+                "border-radius": 10,
+                "margin-bottom": 24
+              }
+            },
+            "image": {
+              "desktop": {
+                "border-radius": 10,
+                "margin-bottom": 0
+              }
+            },
+            "articlecontent": {
+              "desktop": {
+                "line-percent": 165,
+                "font-size": 19,
+                "color": "#333333"
+              }
+            },
+            "articlecategories": {
+              "desktop": {
+                "font-size": 14,
+                "font-weight": 700,
+                "color": "#1b4991"
+              }
+            },
+            "articlebyline": {
+              "desktop": {
+                "font-size": 14,
+                "font-family": "sans"
+              }
+            }
+          }
+        }
+      ],
+      "aside-end": [
+        {
+          "type": "stories",
+          "name": "Feed",
+          "count": 4,
+          "fields": [
+            "photo",
+            "headline",
+            "summary"
+          ],
+          "columns": [
+            1,
+            1,
+            1
+          ],
+          "balanced": false,
+          "fill_ad": false,
+          "desktop": {
+            "gap": 32,
+            "border-top-width": 5,
+            "border-color": "#1b4991",
+            "padding": 10
+          },
+          "parts": {
+            "headline": {
+              "desktop": {
+                "font-family": "sans",
+                "font-weight": 700,
+                "text-decoration": "underline",
+                "font-size": 15,
+                "color": "#333333",
+                "line-percent": 145
+              }
+            },
+            "card": {
+              "desktop": {
+                "gap": 10
+              }
+            },
+            "date": {
+              "desktop": {
+                "color": "#1b4991",
+                "font-size": 13,
+                "font-weight": 400,
+                "font-family": "sans"
+              }
+            },
+            "summary": {
+              "desktop": {
+                "font-size": 13,
+                "line-percent": 140
+              }
+            },
+            "photo": {
+              "desktop": {
+                "aspect-ratio": "32/17"
+              }
+            },
+            "image": {
+              "desktop": {
+                "border-radius": 0
+              }
+            },
+            "heading": {
+              "desktop": {
+                "font-family": "serif",
+                "font-weight": 700,
+                "line-percent": 120,
+                "color": "#333333",
+                "font-size": 18,
+                "margin-bottom": 0
+              },
+              "mobile": {
+                "font-size": 18
+              }
+            }
+          },
+          "heading": "onefeed"
+        }
+      ],
+      "after-main": [
+        {
+          "type": "stories",
+          "name": "More articles",
+          "count": 3,
+          "fields": [
+            "photo",
+            "headline",
+            "date"
+          ],
+          "columns": [
+            3,
+            2,
+            1
+          ],
+          "balanced": false,
+          "fill_ad": false,
+          "desktop": {
+            "gap": 30
+          },
+          "parts": {
+            "headline": {
+              "desktop": {
+                "font-family": "serif",
+                "font-weight": 700,
+                "line-percent": 120,
+                "color": "#333333",
+                "font-size": 18,
+                "margin-bottom": 0
+              },
+              "mobile": {
+                "font-size": 18
+              }
+            },
+            "card": {
+              "desktop": {
+                "gap": 12
+              }
+            },
+            "date": {
+              "desktop": {
+                "color": "#1b4991",
+                "font-size": 13,
+                "font-weight": 400,
+                "font-family": "sans"
+              }
+            },
+            "summary": {
+              "desktop": {
+                "font-family": "sans",
+                "font-size": 16,
+                "color": "#333333",
+                "line-percent": 140
+              }
+            },
+            "photo": {
+              "desktop": {
+                "offset-x": 10,
+                "offset-y": 10,
+                "background-color": "#697496",
+                "border-radius": 10,
+                "aspect-ratio": "16/10"
+              }
+            },
+            "image": {
+              "desktop": {
+                "border-radius": 10
+              }
+            }
+          }
+        }
+      ]
+    },
+    "page": {
+      "body": [
+        {
+          "type": "group",
+          "name": "About",
+          "children": [
+            {
+              "type": "title",
+              "desktop": {
+                "font-family": "serif",
+                "font-weight": 700,
+                "line-percent": 120,
+                "color": "#333333",
+                "font-size": 60,
+                "margin-bottom": 0
+              },
+              "mobile": {
+                "font-size": 40
+              }
+            },
+            {
+              "type": "content",
+              "desktop": {
+                "font-size": 18,
+                "line-percent": 190
+              }
+            }
+          ],
+          "desktop": {
+            "gap": 42,
+            "padding-block": 50,
+            "text-align": "center"
+          },
+          "match": "about"
+        },
+        {
+          "type": "group",
+          "name": "Contact",
+          "children": [
+            {
+              "type": "title",
+              "desktop": {
+                "font-family": "serif",
+                "font-weight": 700,
+                "line-percent": 120,
+                "color": "#333333",
+                "font-size": 65,
+                "margin-bottom": 0
+              },
+              "mobile": {
+                "font-size": 40
+              }
+            },
+            {
+              "type": "group",
+              "name": "Page and feed",
+              "children": [
+                {
+                  "type": "content",
+                  "desktop": {
+                    "font-size": 18,
+                    "line-percent": 190
+                  }
+                },
+                {
+                  "type": "stories",
+                  "name": "Feed",
+                  "count": 3,
+                  "fields": [
+                    "photo",
+                    "headline",
+                    "summary"
+                  ],
+                  "columns": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "balanced": false,
+                  "fill_ad": false,
+                  "desktop": {
+                    "gap": 32,
+                    "border-top-width": 5,
+                    "border-color": "#1b4991",
+                    "padding": 10
+                  },
+                  "parts": {
+                    "headline": {
+                      "desktop": {
+                        "font-family": "sans",
+                        "font-weight": 700,
+                        "text-decoration": "underline",
+                        "font-size": 15,
+                        "color": "#333333",
+                        "line-percent": 145
+                      }
+                    },
+                    "card": {
+                      "desktop": {
+                        "gap": 10
+                      }
+                    },
+                    "date": {
+                      "desktop": {
+                        "color": "#1b4991",
+                        "font-size": 13,
+                        "font-weight": 400,
+                        "font-family": "sans"
+                      }
+                    },
+                    "summary": {
+                      "desktop": {
+                        "font-size": 13,
+                        "line-percent": 140
+                      }
+                    },
+                    "photo": {
+                      "desktop": {
+                        "aspect-ratio": "32/17"
+                      }
+                    },
+                    "image": {
+                      "desktop": {
+                        "border-radius": 0
+                      }
+                    },
+                    "heading": {
+                      "desktop": {
+                        "font-family": "serif",
+                        "font-weight": 700,
+                        "line-percent": 120,
+                        "color": "#333333",
+                        "font-size": 18,
+                        "margin-bottom": 0
+                      },
+                      "mobile": {
+                        "font-size": 18
+                      }
+                    }
+                  },
+                  "heading": "onefeed"
+                }
+              ],
+              "desktop": {
+                "display": "grid",
+                "tracks": [
+                  730,
+                  350
+                ],
+                "gap": 30,
+                "align-items": "start"
+              },
+              "mobile": {
+                "display": "grid",
+                "tracks": [
+                  1
+                ],
+                "gap": 24,
+                "align-items": "start"
+              }
+            }
+          ],
+          "desktop": {
+            "gap": 42,
+            "padding-block": 50,
+            "text-align": "left"
+          },
+          "match": "contact"
+        },
+        {
+          "type": "group",
+          "name": "Other",
+          "children": [
+            {
+              "type": "title",
+              "desktop": {
+                "font-family": "serif",
+                "font-weight": 700,
+                "line-percent": 120,
+                "color": "#333333",
+                "font-size": 60,
+                "margin-bottom": 0
+              },
+              "mobile": {
+                "font-size": 40
+              }
+            },
+            {
+              "type": "content",
+              "desktop": {
+                "font-size": 18,
+                "line-percent": 190
+              }
+            }
+          ],
+          "desktop": {
+            "gap": 42,
+            "padding-block": 50,
+            "text-align": "left"
+          },
+          "match": "other"
+        }
+      ]
+    },
+    "missing": {
+      "body": [
+        {
+          "type": "text",
+          "element": {
+            "text": "Page not found",
+            "tag": "h1"
+          },
+          "desktop": {
+            "font-family": "serif",
+            "font-weight": 700,
+            "line-percent": 120,
+            "color": "#333333",
+            "font-size": 60,
+            "margin-bottom": 0
+          },
+          "mobile": {
+            "font-size": 40
+          }
+        },
+        {
+          "type": "search"
+        }
+      ]
+    },
+    "toc": {
+      "body": [
+        {
+          "type": "text",
+          "element": {
+            "text": "Archives",
+            "tag": "h1"
+          },
+          "desktop": {
+            "font-family": "serif",
+            "font-weight": 700,
+            "line-percent": 120,
+            "color": "#333333",
+            "font-size": 65,
+            "margin-bottom": 0
+          },
+          "mobile": {
+            "font-size": 40
+          }
+        },
+        {
+          "type": "search"
+        },
+        {
+          "type": "links",
+          "parts": {
+            "link": {
+              "desktop": {
+                "color": "#1b4991"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "sitemap": {
+      "body": [
+        {
+          "type": "text",
+          "element": {
+            "text": "Sitemap",
+            "tag": "h1"
+          },
+          "desktop": {
+            "font-family": "serif",
+            "font-weight": 700,
+            "line-percent": 120,
+            "color": "#333333",
+            "font-size": 60,
+            "margin-bottom": 0
+          },
+          "mobile": {
+            "font-size": 40
+          }
+        },
+        {
+          "type": "links",
+          "parts": {
+            "link": {
+              "desktop": {
+                "color": "#1b4991"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "article_fields": [
+    "categories",
+    "share",
+    "title",
+    "byline",
+    "date",
+    "description",
+    "image",
+    "content",
+    "tags"
+  ],
+  "measure": 730,
+  "article_spacing": {
+    "padding-inline": 0,
+    "mobile-padding-inline": 0
+  },
+  "frames": {
+    "section": {
+      "pagination": true
+    },
+    "article": {
+      "aside": "right",
+      "aside_percent": 32,
+      "fit_aside": true
+    }
+  }
+}
