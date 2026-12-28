@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-from build_theme import build
+from build_theme import build, descendants
 
 ROOT = Path(__file__).parent
 RECIPE = json.loads((ROOT / "recipe.json").read_text(encoding="utf-8"))
@@ -147,6 +147,56 @@ class MeasuredTests(unittest.TestCase):
         del self.recipe["coverage"]["magazine"]
         del self.recipe["regions"]["magazine"]
         self.assertIn("MagazineIssues",json.dumps(build(self.recipe)["layouts"]["magazine"]))
+
+    def home_stories(self, body):
+        self.recipe["regions"]["home"]["body"] = body
+        layouts = build(self.recipe)["layouts"]
+        for slot, layout in layouts.items():
+            if slot != "home":
+                self.assertNotIn('"story-source": "priority"', json.dumps(layout))
+        zones = layouts["home"]["content"][0]["zones"]
+        return [n["props"] for n in descendants(zones["body"]) if n["type"] == "StoryList"]
+
+    def test_featured_in_opening_group(self):
+        def grid(size, count):
+            return {"type":"stories", "fields":["headline", "photo"], "count":count,
+                    "parts":{"headline":{"desktop":{"font-size":size}}}}
+        strip = {"type":"stories", "fields":["date","headline"]}
+        opening = {"type":"group", "children":[grid(16, 3), grid(30, 1)]}
+        body = [strip, opening, grid(48, 1)]
+        original = json.dumps(body)
+        stories = self.home_stories(body)
+        self.assertEqual([s["story-source"] for s in stories], ["all","all","priority","all"])
+        self.assertEqual(stories[0]["card-fields"], "date,headline")
+        self.assertEqual(stories[2]["card-fields"], "headline,photo")
+        self.assertEqual(stories[2]["grid-columns"], "1")
+        self.assertEqual(json.dumps(body), original)
+        self.assertEqual(self.home_stories([grid(20,3), grid(42,1)])[0]["story-source"], "priority")
+
+    def test_featured_overrides_and_plain_grids(self):
+        plain = {"type":"stories", "fields":["headline","date"]}
+        hero = {"type":"stories", "layout":"hero"}
+        self.assertEqual(self.home_stories([plain,plain])[0]["card-fields"], "photo,headline,date")
+        self.assertEqual(self.home_stories([{"type":"stories"},hero])[1]["story-source"], "priority")
+        selected = dict(plain, lead=True)
+        stories = self.home_stories([hero,selected])
+        self.assertEqual([s["story-source"] for s in stories], ["all","priority"])
+        self.assertEqual(stories[1]["card-fields"], "photo,headline,date")
+        for bad in ([selected,selected], [dict(plain, lead="yes")], [{"type":"stories","lead":True,"layout":"wire-briefs"}]):
+            with self.assertRaises(ValueError):
+                self.home_stories(bad)
+        self.recipe["regions"]["article"]["after-main"] = [selected]
+        with self.assertRaises(ValueError):
+            self.home_stories([hero])
+
+    def test_featured_ignores_asides_and_hidden_groups(self):
+        hero = {"type":"stories", "layout":"hero"}
+        hidden = {"type":"group", "mobile":{"display":"none"}, "children":[hero]}
+        self.recipe["regions"]["home"]["aside-start"] = [hero]
+        stories = self.home_stories([hidden, {"type":"stories"}])
+        self.assertEqual([s["story-source"] for s in stories], ["all","priority"])
+        home = build(self.recipe)["layouts"]["home"]["content"][0]["zones"]
+        self.assertEqual(home["aside-start"][0]["props"]["story-source"], "all")
 
     def test_masthead_binding(self):
         from build_theme import descendants

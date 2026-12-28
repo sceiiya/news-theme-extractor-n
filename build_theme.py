@@ -190,6 +190,53 @@ def descendants(nodes):
             yield from descendants(children)
 
 
+def select_home_lead(body):
+    """Mark the opening image card, leaving headline strips and sidebars alone."""
+    def candidates(nodes):
+        for node in nodes:
+            p = node["props"]
+            if any(p.get("studio-" + prefix + "display") == "none" for prefix in DEVICES.values()):
+                continue
+            if node["type"] == "StoryList" and p["layout"] not in ("wire-briefs", "wire-analysis"):
+                if not any(p.get("studio-" + prefix + "part-photo-display") == "none" for prefix in DEVICES.values()):
+                    yield p
+            for children in node.get("zones", {}).values():
+                yield from candidates(children)
+
+    groups = [list(candidates([block])) for block in body]
+    lists = [p for group in groups for p in group]
+    explicit = [n["props"] for n in descendants(body) if n["props"].get("story-source") == "priority"]
+    require(len(explicit) <= 1, "Choose only one homepage lead")
+    if explicit:
+        lead = explicit[0]
+        require(lead in lists, "Use a homepage lead with a photo visible at all widths")
+    elif lists:
+        # A native lead has a dedicated image. For composed layouts compare
+        # cards within the opening group only, ahead of later section leads.
+        native = ("hero", "lead-stack", "wire-lead", "network-lead", "bulletin-lead")
+        lead = next((p for p in lists if p["layout"] in native), None)
+        if lead is None:
+            for group in groups:
+                photos = [p for p in group if "photo" in p.get("card-fields", "photo").split(",")]
+                if photos:
+                    lead = photos[0]
+                    if lead["count"] != "1":
+                        single = [p for p in photos if p["count"] == "1"]
+                        lead = max([lead] + single, key=lambda p: int(p.get("studio-part-headline-font-size", 0)))
+                    break
+        if lead is None:
+            lead = lists[0]  # All candidates are composed text grids.
+    else:
+        return
+
+    lead["story-source"] = "priority"
+    if "card-fields" in lead and "photo" not in lead["card-fields"].split(","):
+        lead["card-fields"] = "photo," + lead["card-fields"]
+    if lead["layout"] == "grid" and "grid-mode" in lead and lead["count"] == "1":
+        for key in ("grid-columns", "grid-tablet-columns", "grid-mobile-columns"):
+            lead[key] = "1"
+
+
 def build(recipe):
     require(isinstance(recipe, dict) and set(recipe) <= {"banner_position", "container", "shared", "coverage", "frames", "regions", "name", "header", "home", "section", "action", "measure", "masthead", "article_fields", "article_spacing", "footer", "footer_only", "article_elements"}, "Unknown recipe fields")
     name = recipe.get("name")
@@ -378,7 +425,7 @@ def build(recipe):
             kind = spec.get("type")
             options = {
                 "group": {"children", "match"}, "video": {"children"},
-                "stories": {"fields", "side", "layout", "heading", "count", "columns", "balanced", "suggested", "fill_ad"},
+                "stories": {"fields", "side", "layout", "heading", "count", "columns", "balanced", "suggested", "fill_ad", "lead"},
                 "text": {"element"}, "ad": {"slot"}, "logo": set(), "navigation": {"mode"}, "copyright": set(), "date": set(), "search-link": set(), "listing-title": set(),
                 "article": set(), "title": set(), "content": set(), "comments": set(),
                 "issues": {"heading", "page_size", "columns", "filters"}, "links": set(), "search": set(), "letterbox": set(),
@@ -417,6 +464,11 @@ def build(recipe):
                 require(style in COUNTS and type(count) is int and 1 <= count <= 12 and cursor+count <= 60, "Invalid story group")
                 require(isinstance(heading, str) and len(heading) <= 90, "Invalid heading")
                 block = stories(style, count, cursor, heading)
+                if "lead" in spec:
+                    require(slot == "home" and region == "body" and type(spec["lead"]) is bool,
+                            "Use a boolean lead on a homepage body story list")
+                    if spec["lead"]:
+                        block["props"]["story-source"] = "priority"
                 if "fields" in spec:
                     order = spec["fields"]
                     require(style=="grid" and isinstance(order,list) and all(isinstance(x,str) and x in FIELDS for x in order)
@@ -519,6 +571,8 @@ def build(recipe):
                 shell["zones"] = {"after":parts}
             else:
                 zones[region] = parts
+        if slot == "home":
+            select_home_lead(zones.get("body", []))
         if slot == "magazine":
             # Keep the reader's native opt-out and sparse-feed behavior. An
             # explicit after-main (including []) always belongs to the editor.

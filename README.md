@@ -4,13 +4,23 @@ Turn a news website URL, screenshots or both into an editable Studio V6 theme. Y
 
 [Download the skill ZIP](https://github.com/sceiiya/news-theme-extractor-n/releases/latest/download/news-theme-extractor-n.zip) · [Download an example theme](https://github.com/sceiiya/news-theme-extractor-n/releases/latest/download/harbor-dispatch.v6.json) · [Read the skill](SKILL.md)
 
-## Templater 1.6.2
+## Templater 1.6.3
 
 Use `{"type":"logo"}` for the masthead. The builder upgrades older header name layers to the destination site logo, keeps the site name as a fallback and removes duplicate name labels. Footer text and links to other destinations stay intact.
 
 Category and page menus wrap horizontally by default. The builder checks for repeated menus and adjusts link contrast on solid backgrounds. The Magazine archive uses the publication’s shared header and footer and the site’s published issues. The default archive includes the native Recommended stories list. Set an explicit empty after-main to omit it. Importing the theme leaves Magazine visibility unchanged.
 
 Rebuild older recipes and preview them before replacing a saved layout. Use an explicit column for a vertical footer group. Existing imported themes retain their saved settings.
+
+## Featured articles
+
+The homepage gives one prominent story list **Featured first** priority. The builder prefers a native lead or a photo card in the opening group. It leaves headline strips and sidebars in place. Set `"lead": true` on a homepage body story list to choose the card yourself.
+
+```json
+{"type":"stories","lead":true,"count":1,"columns":[1,1,1],"fields":["photo","headline","summary"]}
+```
+
+Nexus supplies the assigned article and its site-specific featured image. A homepage without featured articles still shows ordinary stories. Check Site only with one featured story and several newer unfeatured stories.
 
 ## Measured layouts
 

@@ -92,7 +92,7 @@
                   "meta": "date-views",
                   "heading": "",
                   "story-flow": "auto",
-                  "story-source": "all",
+                  "story-source": "priority",
                   "read-more-enabled": "0"
                 }
               },
