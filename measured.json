@@ -37,7 +37,8 @@
     "page": "observed",
     "missing": "inferred",
     "toc": "inferred",
-    "sitemap": "inferred"
+    "sitemap": "inferred",
+    "magazine": "inferred"
   },
   "shared": {
     "header": [
@@ -168,11 +169,15 @@
           },
           {
             "type": "navigation",
-            "mode": "categories"
+            "mode": "categories",
+            "desktop": {"flex-direction": "column", "align-items": "start"},
+            "mobile": {"flex-direction": "row", "gap": 12}
           },
           {
             "type": "navigation",
-            "mode": "pages"
+            "mode": "pages",
+            "desktop": {"flex-direction": "column", "align-items": "start"},
+            "mobile": {"flex-direction": "row", "gap": 12}
           }
         ],
         "desktop": {
@@ -239,6 +244,10 @@
     ]
   },
   "regions": {
+    "magazine": {
+      "body": [{"type": "issues", "name": "Magazine issues"}],
+      "after-main": [{"type": "stories", "heading": "Recommended stories", "count": 3, "columns": [3, 2, 1]}]
+    },
     "home": {
       "body": [
         {

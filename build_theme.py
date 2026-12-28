@@ -1,4 +1,4 @@
-"""Build an editable eight-page Studio V6 theme from a small JSON recipe."""
+"""Build an editable nine-page Studio V6 theme from a small JSON recipe."""
 import argparse
 import json
 import re
@@ -50,7 +50,7 @@ def interactions(value, kind):
     return json.dumps(result, ensure_ascii=False, separators=(",",":"))
 
 
-SLOTS = ("home", "article", "section", "tag", "page", "missing", "toc", "sitemap")
+SLOTS = ("home", "article", "section", "tag", "page", "missing", "toc", "sitemap", "magazine")
 PARTS = set("card topic headline summary photo metadata date action heading image link title copy time links brand input button caption label".split())
 FIELDS = set("category photo headline date metadata summary action".split())
 DEVICES = {"desktop": "", "tablet": "tablet-", "mobile": "mobile-"}
@@ -70,6 +70,56 @@ BOUNDS = {k: (0, 320) for k in "gap padding padding-inline padding-block margin-
 BOUNDS.update({"grid-template-columns": (1,6), "width": (1,100), "max-width": (1,100),
                "border-width": (0,32), "border-top-width": (0,32), "line-percent": (80,300),
                "offset-x": (0,64), "offset-y": (0,64), "slant": (0,30)})
+
+
+def luminance(color):
+    rgb = [int(color[i:i+2], 16)/255 for i in (1,3,5)]
+    return sum(w*(v/12.92 if v <= .04045 else ((v+.055)/1.055)**2.4)
+               for w,v in zip((.2126,.7152,.0722),rgb))
+
+
+def chrome_style(path, device):
+    result = {}
+    for layer in path:
+        for key in DEVICES:
+            style = layer.get(key, {})
+            require(isinstance(style,dict), "Invalid navigation styles")
+            result.update(style)
+            if key == device:
+                break
+    bg, fg = result.get("background-color"), result.get("color")
+    for value in (bg,fg):
+        if value is not None:
+            require(isinstance(value,str) and re.fullmatch("#[a-fA-F0-9]{6}",value), "Invalid colour")
+    if bg:
+        light = luminance(bg)+.05
+        if not fg or max(light,luminance(fg)+.05)/min(light,luminance(fg)+.05) < 4.5:
+            fg = "#ffffff" if light*light < .0525 else "#000000"
+    out = {"text-decoration":result.get("text-decoration","none")}
+    if fg:
+        out["color"] = fg
+    if "hover-color" in result:
+        out["hover-color"] = result["hover-color"]
+    return out
+
+
+def check_menus(blocks, hidden=(), visible=None):
+    if visible is None:
+        visible = set()
+    for block in blocks:
+        props = block["props"]
+        mode = props.get("navigation-mode")
+        display = ""
+        masked = set(hidden)
+        for device,prefix in DEVICES.items():
+            display = props.get("studio-"+prefix+"display",display)
+            if display == "none":
+                masked.add(device)
+            if mode and device not in masked:
+                require((mode,device) not in visible, f"Duplicate {mode} navigation on {device}. Hide one menu at this breakpoint.")
+                visible.add((mode,device))
+        for children in block.get("zones",{}).values():
+            check_menus(children,masked,visible)
 
 
 def write_styles(props, spec, part=""):
@@ -130,7 +180,7 @@ def build(recipe):
         require(set(shared)=={"header","footer"} and shared["header"], "Supply a measured header and footer. Use [] for an absent footer.")
         require(not any(recipe.get(k) for k in ("footer","footer_only","masthead","home","section")), "Remove legacy presets when using measured layouts")
         coverage = recipe.get("coverage")
-        require(isinstance(coverage,dict) and set(coverage)==set(SLOTS) and all(v in ("observed","inferred") for v in coverage.values()), "Mark all eight layouts observed or inferred")
+        require(isinstance(coverage,dict) and set(coverage) in (set(SLOTS),set(SLOTS)-{"magazine"}) and all(v in ("observed","inferred") for v in coverage.values()), "Mark layouts observed or inferred")
     else:
         require(variant in FAMILIES, "Choose custom, cnn, reuters-v2 or nbc-news")
     family = FAMILIES.get(variant,"wire")
@@ -171,9 +221,11 @@ def build(recipe):
             "Supply lists of editable elements")
     require(footer or not recipe.get("footer_only"), "Supply custom footer elements first")
     frames = recipe.get("frames", {})
-    require(isinstance(frames,dict) and set(frames)<=set("home article section tag page missing toc sitemap".split()),"Unknown frame")
+    require(isinstance(frames,dict) and set(frames)<=set(SLOTS),"Unknown frame")
     regions = recipe.get("regions", {})
-    require(isinstance(regions,dict) and set(regions) <= set("home article section tag page missing toc sitemap".split()), "Invalid layout slot")
+    require(isinstance(regions,dict) and set(regions) <= set(SLOTS), "Invalid layout slot")
+    if "magazine" not in regions:
+        regions = {**regions, "magazine": {"body": [{"type": "issues"}]}}
     layouts = {}
     for slot in SLOTS:
         prefix = slug + "-" + slot
@@ -295,7 +347,7 @@ def build(recipe):
         overrides = {**shared, **overrides}
         cursor = 0
 
-        def component(spec, depth=0):
+        def component(spec, depth=0, ancestors=()):
             nonlocal cursor
             require(depth <= 10 and serial < 300 and isinstance(spec, dict), "Invalid or oversized component tree")
             kind = spec.get("type")
@@ -304,7 +356,7 @@ def build(recipe):
                 "stories": {"fields", "side", "layout", "heading", "count", "columns", "balanced", "suggested", "fill_ad"},
                 "text": {"element"}, "ad": {"slot"}, "logo": set(), "navigation": {"mode"}, "copyright": set(), "date": set(), "search-link": set(), "listing-title": set(),
                 "article": set(), "title": set(), "content": set(), "comments": set(),
-                "links": set(), "search": set(), "letterbox": set(),
+                "issues": {"heading", "page_size", "columns", "filters"}, "links": set(), "search": set(), "letterbox": set(),
             }
             require(kind in options and set(spec) <= options[kind] | {"breakpoints", "parts", "interactions", "type", "name", "desktop", "tablet", "mobile"}, "Invalid component or options")
             label = spec.get("name", kind.title())
@@ -313,13 +365,26 @@ def build(recipe):
                 children = spec.get("children", [])
                 require(isinstance(children, list), "Use a list of children")
                 block = node("Container")
-                block["zones"] = {"content": [component(x, depth+1) for x in children]}
+                block["zones"] = {"content": [component(x, depth+1, ancestors+(spec,)) for x in children]}
                 if kind == "video":
                     require(children, "Add an editable caption or overlay for the video background")
                     block["props"]["studio-media"] = "video"
                 if "match" in spec:
                     require(slot == "page" and spec["match"] in ("about", "contact", "other"), "Invalid page match")
                     block["props"]["page-match"] = spec["match"]
+            elif kind == "issues":
+                require(slot == "magazine" and region == "body", "Use issues in the magazine body")
+                block = node("MagazineIssues")
+                for key, limit in (("columns",4), ("page_size",48)):
+                    if key in spec:
+                        require(type(spec[key]) is int and 1 <= spec[key] <= limit, "Invalid issue "+key)
+                        block["props"][key.replace("_","-")] = str(spec[key])
+                if "heading" in spec:
+                    require(isinstance(spec["heading"],str) and len(spec["heading"]) <= 90, "Invalid archive heading")
+                    block["props"]["heading"] = spec["heading"]
+                require(type(spec.get("filters",True)) is bool, "Use boolean filters")
+                if not spec.get("filters",True):
+                    block["props"]["filters"] = "off"
             elif kind == "stories":
                 style = spec.get("layout", "grid")
                 count = spec.get("count", 6 if style == "grid" else COUNTS.get(style))
@@ -385,7 +450,26 @@ def build(recipe):
                 require(isinstance(bp,list) and len(bp)==2 and all(type(n) is int for n in bp) and
                         320<=bp[0]<=900 and 601<=bp[1]<=1600 and bp[0]<bp[1], "Use [mobile max, tablet max]")
                 props["studio-mobile-max"],props["studio-tablet-max"]=map(str,bp)
+            # The reader uses an inline single-column grid for these bindings.
+            # Style the actual nav, not just its surrounding masthead or footer.
+            menu = kind == "navigation" and spec.get("mode") in ("categories", "pages")
+            if menu:
+                write_styles(props, {"desktop": {
+                    "display": "flex", "flex-direction": "row", "flex-wrap": "wrap",
+                    "align-items": "center", "justify-content": "center" if region == "header" else "start",
+                    "gap": 20
+                }})
             write_styles(props,spec)
+            if region in ("header","footer") and kind in ("logo","navigation","search-link"):
+                # An anchor has its own browser/theme color. Resolve the nearest
+                # measured surface and foreground across responsive overrides.
+                target = "link" if menu else ""
+                previous = {}
+                for device in DEVICES:
+                    link = chrome_style(ancestors+(spec,), device)
+                    changed = {k:v for k,v in link.items() if previous.get(k) != v}
+                    write_styles(props, {device:changed}, target)
+                    previous = link
             parts=spec.get("parts",{})
             require(isinstance(parts,dict), "Use a part map")
             for part, styles in parts.items():
@@ -402,11 +486,15 @@ def build(recipe):
             require(isinstance(specs, list), "Use an array for each region")
             parts = [component(x) for x in specs]
             if region in ("header","footer"):
+                check_menus(parts)
                 shell = zones[region][0]
                 shell["props"].update({"mantle-mode":"custom-only","share-mode":"independent"})
                 shell["zones"] = {"after":parts}
             else:
                 zones[region] = parts
+        if slot == "magazine":
+            require(sum(b["type"]=="MagazineIssues" for b in descendants(zones["body"]))==1,
+                    "Include exactly one issues component in the magazine body")
         if measured:
             body_nodes=list(descendants(zones["body"]))
             types=[b["type"] for b in body_nodes]

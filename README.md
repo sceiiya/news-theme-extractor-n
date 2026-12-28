@@ -4,11 +4,17 @@ Turn a news website URL, screenshots or both into an editable Studio V6 theme. Y
 
 [Download the skill ZIP](https://github.com/sceiiya/news-theme-extractor-n/releases/latest/download/news-theme-extractor-n.zip) · [Download an example theme](https://github.com/sceiiya/news-theme-extractor-n/releases/latest/download/harbor-dispatch.v6.json) · [Read the skill](SKILL.md)
 
-## Measured layouts in 1.5
+## Templater 1.6.0
+
+Category and page menus wrap horizontally by default. The builder checks for repeated menus and adjusts link contrast on solid backgrounds. The Magazine archive uses the publication’s shared header and footer and the site’s published issues. Importing the theme leaves Magazine visibility unchanged.
+
+Rebuild older recipes and preview them before replacing a saved layout. Use an explicit column for a vertical footer group. Existing imported themes retain their saved settings.
+
+## Measured layouts
 
 **Compatibility** Measured themes need a Studio reader that supports responsive containers and composed cards. Check support before importing. Use the legacy preset recipe for older installations.
 
-Run `python3 build_theme.py measured.json my-theme.v6.json` to build the eight-layout example. Use `python3 -m unittest` to run the offline tests. The [measurement guide](SKILL.md#compose-without-defaults) explains how to replace the example with a new site’s layout.
+Run `python3 build_theme.py measured.json my-theme.v6.json` to build the nine-layout example. Use `python3 -m unittest` to run the offline tests. The [measurement guide](SKILL.md#compose-without-defaults) explains how to replace the example with a new site’s layout.
 
 ## Install with an AI assistant
 
@@ -39,7 +45,7 @@ python3 build_theme.py recipe.json my-theme.v6.json
 
 Choose Templates → Import theme → Import V6 layout JSON. Select the **.v6.json** file, review the result and choose Save as new theme. Keep the original as a separate version. Assign the design separately when ready. The ZIP and recipe are setup files.
 
-The default measured workflow uses editable headers, footers, responsive containers and story parts across eight layouts. See [the example recipe](measured.json) and [verification steps](SKILL.md#verify-and-deliver). This requires a compatible Studio reader. The legacy preset path uses three header families and 23 native story layouts. It creates home, article, section, tag, shared page, missing page, contents and sitemap layouts. It requires a Studio runtime with the Reuters V2, CNN and NBC News presets. It cannot guarantee an exact match or add custom renderers. Test responsiveness and check the output before publishing. The example uses no external assets, tokens or embedded scripts.
+The default measured workflow uses editable headers, footers, responsive containers and story parts across nine layouts. See [the example recipe](measured.json) and [verification steps](SKILL.md#verify-and-deliver). This requires a compatible Studio reader. The legacy preset path uses three header families and 23 native story layouts. It creates home, article, section, tag, shared page, missing page, contents and sitemap layouts. It requires a Studio runtime with the Reuters V2, CNN and NBC News presets. It cannot guarantee an exact match or add custom renderers. Test responsiveness and check the output before publishing. The example uses no external assets, tokens or embedded scripts.
 
 
 ## Article and footer examples

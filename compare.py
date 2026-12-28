@@ -26,7 +26,7 @@ def compare(reference, imported, pairs, tolerance=3):
         for i, key in enumerate(("left", "top", "width", "height")):
             if abs(a["box"][i]-b["box"][i]) > tolerance:
                 problems.append(f'{label} {key} changed from {a["box"][i]} to {b["box"][i]} px')
-        for key in ("radius","shadow","transform","padding","size","weight","background","color","tracks","gap","fit","line","font","pseudo"):
+        for key in ("display","direction","wrap","underline","radius","shadow","transform","padding","size","weight","background","color","tracks","gap","fit","line","font","pseudo"):
             if a.get(key) != b.get(key):
                 problems.append(f"{label} {key} changed")
         for edge, x, y in zip(("top","right","bottom","left"),a["borders"],b["borders"]):

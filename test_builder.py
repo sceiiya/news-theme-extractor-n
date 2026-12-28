@@ -62,7 +62,7 @@ class ThemeTests(unittest.TestCase):
         doc = build(RECIPE)
         self.assertEqual(doc, json.loads((ROOT / "harbor-dispatch.v6.json").read_text(encoding="utf-8")))
         self.assertEqual(doc["version"], 1)
-        self.assertEqual(set(doc["layouts"]), {"home", "article", "section", "page", "tag", "missing", "sitemap", "toc"})
+        self.assertEqual(set(doc["layouts"]), {"home", "article", "section", "page", "tag", "missing", "sitemap", "toc", "magazine"})
 
     def test_offsets_and_headers(self):
         for header in ("cnn", "nbc-news", "reuters-v2"):
@@ -107,6 +107,58 @@ class ThemeTests(unittest.TestCase):
 class MeasuredTests(unittest.TestCase):
     def setUp(self):
         self.recipe = json.loads((ROOT / "measured.json").read_text())
+
+    def test_dark_and_duplicate_menus(self):
+        menu = {"type":"navigation","mode":"categories"}
+        self.recipe["shared"]["header"] = [{"type":"group","desktop":{"background-color":"#112233"},
+            "children":[menu,menu]}]
+        with self.assertRaisesRegex(ValueError,"Duplicate"):
+            build(self.recipe)
+        self.recipe["shared"]["header"][0]["children"] = [dict(menu,mobile={"display":"none"}),
+            dict(menu,desktop={"display":"none"},mobile={"display":"flex"})]
+        group = build(self.recipe)["layouts"]["home"]["content"][0]["zones"]["header"][0]["zones"]["after"][0]
+        self.assertEqual(group["zones"]["content"][0]["props"]["studio-part-link-color"],"#ffffff")
+
+    def test_magazine(self):
+        spec = self.recipe["regions"]["magazine"]["body"][0]
+        spec.update(columns=3,page_size=12,filters=False)
+        block = build(self.recipe)["layouts"]["magazine"]["content"][0]["zones"]["body"][0]
+        self.assertEqual(block["type"],"MagazineIssues")
+        self.assertEqual(block["props"]["page-size"],"12")
+        self.assertEqual(block["props"]["filters"],"off")
+        for key,value in [("columns",5),("page_size",49),("filters",1)]:
+            with self.assertRaises(ValueError):
+                build({**self.recipe,"regions":{**self.recipe["regions"],"magazine":{"body":[dict(spec,**{key:value})]}}})
+        del self.recipe["coverage"]["magazine"]
+        del self.recipe["regions"]["magazine"]
+        self.assertIn("MagazineIssues",json.dumps(build(self.recipe)["layouts"]["magazine"]))
+
+    def test_navigation_rows(self):
+        from build_theme import descendants
+        import copy
+        self.recipe["shared"]["footer"][0]["children"].pop()  # Replace the example pages menu.
+        for region in ("header", "footer"):
+            self.recipe["shared"][region].append({
+                "type":"navigation", "mode":"categories" if region=="header" else "pages",
+                "desktop":{"color":"#ffffff"}, "mobile":{"gap":10}
+            })
+        original = copy.deepcopy(self.recipe)
+        for layout in build(self.recipe)["layouts"].values():
+            for region in ("header", "footer"):
+                blocks = layout["content"][0]["zones"][region][0]["zones"]["after"]
+                nav = blocks[-1]["props"]
+                self.assertEqual(nav["studio-display"], "flex")
+                self.assertEqual(nav["studio-flex-direction"], "row")
+                self.assertEqual(nav["studio-flex-wrap"], "wrap")
+                self.assertEqual(nav["studio-mobile-gap"], "10")
+                self.assertEqual(nav["studio-part-link-color"], "#ffffff")
+                for item in descendants(blocks):
+                    if item["props"].get("navigation-mode") == "drawer":
+                        self.assertNotIn("studio-flex-wrap", item["props"])
+            column = blocks[0]["zones"]["content"][1]["props"]
+            self.assertEqual(column["studio-flex-direction"], "column")
+            self.assertEqual(column["studio-mobile-flex-direction"], "row")
+        self.assertEqual(self.recipe, original)
 
     def test_measured(self):
         from build_theme import descendants

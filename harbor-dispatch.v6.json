@@ -863,6 +863,97 @@
           }
         }
       ]
+    },
+    "magazine": {
+      "id": "studio-harbor-dispatch-magazine",
+      "name": "Harbor Dispatch",
+      "scope": "page",
+      "kind": "magazine",
+      "locked": false,
+      "permanent": false,
+      "detached": true,
+      "studio_copy": true,
+      "content": [
+        {
+          "type": "PageFrame",
+          "props": {
+            "id": "harbor-dispatch-magazine-1",
+            "frame": "beams"
+          },
+          "zones": {
+            "header": [
+              {
+                "type": "Header",
+                "props": {
+                  "id": "harbor-dispatch-magazine-2",
+                  "variant": "reuters-v2",
+                  "logo": "left",
+                  "text": "Site title",
+                  "title_place": "with-logo",
+                  "button": "button-wire"
+                }
+              }
+            ],
+            "footer": [
+              {
+                "type": "Footer",
+                "props": {
+                  "id": "harbor-dispatch-magazine-3",
+                  "text": "Footer",
+                  "letterbox": "letterbox-wire"
+                },
+                "zones": {
+                  "after": [
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-magazine-4",
+                        "tag": "p",
+                        "bind": "public-description",
+                        "text": ""
+                      }
+                    },
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-magazine-5",
+                        "tag": "a",
+                        "bind": "public-email",
+                        "text": "",
+                        "mailbox": "press"
+                      }
+                    },
+                    {
+                      "type": "BoundText",
+                      "props": {
+                        "id": "harbor-dispatch-magazine-6",
+                        "tag": "a",
+                        "bind": "none",
+                        "text": "Home",
+                        "href": "/",
+                        "studio-display": "inline-block",
+                        "studio-padding": "12",
+                        "studio-border-radius": "8",
+                        "studio-color": "#ffffff",
+                        "studio-background-color": "#1855c5"
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "body": [
+              {
+                "type": "MagazineIssues",
+                "props": {
+                  "id": "harbor-dispatch-magazine-7",
+                  "component-name": "Issues"
+                }
+              }
+            ]
+          }
+        }
+      ]
     }
   }
 }
