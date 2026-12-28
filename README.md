@@ -4,9 +4,9 @@ Turn a news website URL, screenshots or both into an editable Studio V6 theme. Y
 
 [Download the skill ZIP](https://github.com/sceiiya/news-theme-extractor-n/releases/latest/download/news-theme-extractor-n.zip) · [Download an example theme](https://github.com/sceiiya/news-theme-extractor-n/releases/latest/download/harbor-dispatch.v6.json) · [Read the skill](SKILL.md)
 
-## Templater 1.6.0
+## Templater 1.6.1
 
-Category and page menus wrap horizontally by default. The builder checks for repeated menus and adjusts link contrast on solid backgrounds. The Magazine archive uses the publication’s shared header and footer and the site’s published issues. Importing the theme leaves Magazine visibility unchanged.
+Category and page menus wrap horizontally by default. The builder checks for repeated menus and adjusts link contrast on solid backgrounds. The Magazine archive uses the publication’s shared header and footer and the site’s published issues. The default archive includes the native Recommended stories list. Set an explicit empty after-main to omit it. Importing the theme leaves Magazine visibility unchanged.
 
 Rebuild older recipes and preview them before replacing a saved layout. Use an explicit column for a vertical footer group. Existing imported themes retain their saved settings.
 

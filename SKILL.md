@@ -22,7 +22,7 @@ Before building, inventory the masthead, each menu, logo, date, search, banner a
 
 ## Magazine archive
 
-Include magazine in coverage and regions. Use {"body":[{"type":"issues","name":"Magazine issues"}]} for the default archive. The builder emits one native MagazineIssues block and reuses the shared header, footer and width rules. Optional settings include heading, page_size (1–48), columns (1–4) and filters (boolean). Leave them unset to inherit site settings. Place ads and story lists around the issue list. Bind only the site's published issues. Keep the standalone issue reader separate. Never turn on public visibility during import. Older eight-layout recipes gain the default archive automatically.
+Include magazine in coverage and regions. Use {"body":[{"type":"issues","name":"Magazine issues"}]} for the default archive. Prefer the native archive even when the reference has no magazine. Never import a mock cover, fake issue, fixed columns for a single issue, or a separate reader page. Leave after-main unspecified for the native three recommended stories. Use an explicit empty after-main only when the design calls for no recommendations. Check zero, one, two, three and four or more visible issues and the last page on mobile and desktop. The builder emits one native MagazineIssues block and reuses the shared header, footer and width rules. Optional settings include heading, page_size (1–48), columns (1–4) and filters (boolean). Leave them unset to inherit site settings. Place ads and story lists around the issue list. Bind only the site's published issues. Keep the standalone issue reader separate. Never turn on public visibility during import. Older eight-layout recipes gain the default archive automatically.
 
 ## Inspect the reference
 

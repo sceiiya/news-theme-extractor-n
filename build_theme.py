@@ -493,6 +493,15 @@ def build(recipe):
             else:
                 zones[region] = parts
         if slot == "magazine":
+            # Keep the reader's native opt-out and sparse-feed behavior. An
+            # explicit after-main (including []) always belongs to the editor.
+            if "after-main" not in overrides and not any(
+                b["type"] in ("StoryList", "ArticleList") for b in descendants([frame])
+            ):
+                zones["after-main"] = [{"type": "StoryList", "props": {
+                    "id": "magazine-recommended", "heading": "Recommended stories",
+                    "layout": "grid", "count": "3", "start": "0", "read-more-enabled": "0"
+                }}]
             require(sum(b["type"]=="MagazineIssues" for b in descendants(zones["body"]))==1,
                     "Include exactly one issues component in the magazine body")
         if measured:

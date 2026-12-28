@@ -119,6 +119,21 @@ class MeasuredTests(unittest.TestCase):
         group = build(self.recipe)["layouts"]["home"]["content"][0]["zones"]["header"][0]["zones"]["after"][0]
         self.assertEqual(group["zones"]["content"][0]["props"]["studio-part-link-color"],"#ffffff")
 
+    def test_native_archive_recommendations(self):
+        def zones():
+            return build(self.recipe)["layouts"]["magazine"]["content"][0]["zones"]
+        region = self.recipe["regions"]["magazine"]
+        self.assertEqual(zones()["after-main"][0]["props"]["id"],"magazine-recommended")
+        region["after-main"] = []
+        self.assertFalse(zones()["after-main"])
+        region["after-main"] = [{"type":"stories","heading":"Editors’ picks"}]
+        self.assertEqual([n["props"]["heading"] for n in zones()["after-main"]],["Editors’ picks"])
+        del region["after-main"]
+        region["body"].append({"type":"stories"})
+        self.assertFalse(zones().get("after-main"))
+        del self.recipe["regions"]["magazine"]
+        self.assertEqual(zones()["after-main"][0]["props"]["count"],"3")
+
     def test_magazine(self):
         spec = self.recipe["regions"]["magazine"]["body"][0]
         spec.update(columns=3,page_size=12,filters=False)

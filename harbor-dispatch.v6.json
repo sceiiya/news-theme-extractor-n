@@ -950,6 +950,19 @@
                   "component-name": "Issues"
                 }
               }
+            ],
+            "after-main": [
+              {
+                "type": "StoryList",
+                "props": {
+                  "id": "magazine-recommended",
+                  "heading": "Recommended stories",
+                  "layout": "grid",
+                  "count": "3",
+                  "start": "0",
+                  "read-more-enabled": "0"
+                }
+              }
             ]
           }
         }

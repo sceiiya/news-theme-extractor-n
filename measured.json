@@ -245,8 +245,7 @@
   },
   "regions": {
     "magazine": {
-      "body": [{"type": "issues", "name": "Magazine issues"}],
-      "after-main": [{"type": "stories", "heading": "Recommended stories", "count": 3, "columns": [3, 2, 1]}]
+      "body": [{"type": "issues", "name": "Magazine issues"}]
     },
     "home": {
       "body": [
