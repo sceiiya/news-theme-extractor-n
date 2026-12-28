@@ -49,13 +49,6 @@
           {
             "type": "text",
             "element": {
-              "source": "name",
-              "tag": "strong"
-            }
-          },
-          {
-            "type": "text",
-            "element": {
               "source": "domain",
               "tag": "span"
             },

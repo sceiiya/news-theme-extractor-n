@@ -4,7 +4,9 @@ Turn a news website URL, screenshots or both into an editable Studio V6 theme. Y
 
 [Download the skill ZIP](https://github.com/sceiiya/news-theme-extractor-n/releases/latest/download/news-theme-extractor-n.zip) · [Download an example theme](https://github.com/sceiiya/news-theme-extractor-n/releases/latest/download/harbor-dispatch.v6.json) · [Read the skill](SKILL.md)
 
-## Templater 1.6.1
+## Templater 1.6.2
+
+Use `{"type":"logo"}` for the masthead. The builder upgrades older header name layers to the destination site logo, keeps the site name as a fallback and removes duplicate name labels. Footer text and links to other destinations stay intact.
 
 Category and page menus wrap horizontally by default. The builder checks for repeated menus and adjusts link contrast on solid backgrounds. The Magazine archive uses the publication’s shared header and footer and the site’s published issues. The default archive includes the native Recommended stories list. Set an explicit empty after-main to omit it. Importing the theme leaves Magazine visibility unchanged.
 

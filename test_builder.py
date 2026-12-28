@@ -148,6 +148,31 @@ class MeasuredTests(unittest.TestCase):
         del self.recipe["regions"]["magazine"]
         self.assertIn("MagazineIssues",json.dumps(build(self.recipe)["layouts"]["magazine"]))
 
+    def test_masthead_binding(self):
+        from build_theme import descendants
+        header = self.recipe["shared"]["header"]
+        small = {"type":"text", "element":{"source":"name"}}
+        big = {"type":"text", "element":{"source":"name","tag":"a","href":"/"},
+               "desktop":{"font-size":36}}
+        link = {"type":"text", "element":{"source":"name","tag":"a","href":"/about"}}
+        header[0]["children"].append(small)
+        header.append(link)
+        self.recipe["shared"]["footer"].append(small)
+        for legacy in (False, True):
+            if legacy:
+                header[1]["children"][0] = big
+            for layout in build(self.recipe)["layouts"].values():
+                zones = layout["content"][0]["zones"]
+                props = [n["props"] for n in descendants(zones["header"])]
+                logos = [p for p in props if p.get("bind") == "site-logo"]
+                self.assertEqual(len(logos), 1)
+                self.assertEqual([p.get("href") for p in props if p.get("bind") == "public-name"], ["/about"])
+                self.assertIn("public-name", json.dumps(zones["footer"]))
+                if legacy:
+                    self.assertEqual(logos[0]["studio-font-size"], "36")
+                    self.assertNotIn("href", logos[0])
+                    self.assertNotIn("tag", logos[0])
+
     def test_navigation_rows(self):
         from build_theme import descendants
         import copy

@@ -158,6 +158,31 @@ def container_rules(rows):
     return ",".join(result)
 
 
+def normalize_masthead(parts):
+    """Use a single site logo for legacy home-linked or unlinked wordmarks."""
+    def wordmark(node):
+        props = node["props"]
+        return props.get("bind") == "public-name" and props.get("href", "") in ("", "/")
+
+    names = [node for node in descendants(parts) if wordmark(node)]
+    if not names:
+        return
+    if not any(node["props"].get("bind") == "site-logo" for node in descendants(parts)):
+        brand = max(names, key=lambda n: int(n["props"].get("studio-font-size", 0)))
+        props = brand["props"]
+        for key in ("href", "text", "tag"):
+            props.pop(key, None)
+        props.update({"bind": "site-logo", "component-name": "Site logo", "studio-text-decoration": "none"})
+
+    def drop_duplicates(nodes):
+        nodes[:] = [node for node in nodes if not wordmark(node)]
+        for node in nodes:
+            for children in node.get("zones", {}).values():
+                drop_duplicates(children)
+
+    drop_duplicates(parts)
+
+
 def descendants(nodes):
     for node in nodes:
         yield node
@@ -486,6 +511,8 @@ def build(recipe):
             require(isinstance(specs, list), "Use an array for each region")
             parts = [component(x) for x in specs]
             if region in ("header","footer"):
+                if region == "header":
+                    normalize_masthead(parts)
                 check_menus(parts)
                 shell = zones[region][0]
                 shell["props"].update({"mantle-mode":"custom-only","share-mode":"independent"})
