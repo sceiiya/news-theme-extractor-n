@@ -4,7 +4,11 @@ Turn a news website URL, screenshots or both into an editable Studio V6 theme. Y
 
 [Download the skill ZIP](https://github.com/sceiiya/news-theme-extractor-n/releases/latest/download/news-theme-extractor-n.zip) · [Download an example theme](https://github.com/sceiiya/news-theme-extractor-n/releases/latest/download/harbor-dispatch.v6.json) · [Read the skill](SKILL.md)
 
-## Templater 1.6.4
+## Templater 1.6.5
+
+Site Settings override theme font families across desktop, tablet and mobile. The display font controls headlines. When only a body font is selected, headlines follow it. A display-only choice leaves body text with the theme. Explicit article formatting still wins.
+
+Recipes keep measured font families as fallbacks by default (`"font_families": "theme"`). Select `"font_families": "inherit"` to omit component and part font families across all pages, including responsive variants. Sizes, weights, colors and spacing stay intact. This option applies when generating a theme. Site Settings work with either export.
 
 Dynamic articles respect each story’s saved font family and text color. Unassigned text uses the receiving site's typography. The builder leaves those choices open at desktop, tablet and mobile widths while retaining the measured type size, spacing, column width and separate headline styling. Existing site copies pick up the reader change when republished. No theme reimport is required.
 
