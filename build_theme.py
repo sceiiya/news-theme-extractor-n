@@ -238,7 +238,9 @@ def select_home_lead(body):
 
 
 def build(recipe):
-    require(isinstance(recipe, dict) and set(recipe) <= {"banner_position", "container", "shared", "coverage", "frames", "regions", "name", "header", "home", "section", "action", "measure", "masthead", "article_fields", "article_spacing", "footer", "footer_only", "article_elements"}, "Unknown recipe fields")
+    require(isinstance(recipe, dict) and set(recipe) <= {"font_families", "banner_position", "container", "shared", "coverage", "frames", "regions", "name", "header", "home", "section", "action", "measure", "masthead", "article_fields", "article_spacing", "footer", "footer_only", "article_elements"}, "Unknown recipe fields")
+    families = recipe.get("font_families", "theme")
+    require(families in ("theme", "inherit"), "Use theme or inherit for font_families")
     name = recipe.get("name")
     require(isinstance(name, str) and 0 < len(name.strip()) <= 80, "Use a design name of 1 to 80 characters")
     slug = re.sub("[^a-z0-9]+", "-", name.lower()).strip("-")[:40] or "publication"
@@ -614,6 +616,15 @@ def build(recipe):
                              locked=False, permanent=False, detached=True, studio_copy=True, content=[frame])
         if settings.get("pagination"):
             layouts[slot]["show_pagination"]=True
+    # Normally the reader keeps measured families as fallbacks for sites
+    # with Default selected. An inherit recipe omits those fallback overrides.
+    if families == "inherit":
+        for layout in layouts.values():
+            for block in descendants(layout["content"]):
+                props = block.get("props", {})
+                for key in list(props):
+                    if key.startswith("studio-") and key.endswith("-font-family"):
+                        del props[key]
     doc = {"version": 1, "layouts": layouts}
     require(len(json.dumps(doc,ensure_ascii=False,indent=2).encode()) < 4*1024*1024, "Theme exceeds 4 MB")
     return doc

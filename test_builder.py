@@ -9,6 +9,23 @@ RECIPE = json.loads((ROOT / "recipe.json").read_text(encoding="utf-8"))
 
 
 class ThemeTests(unittest.TestCase):
+    def test_theme_and_inherited_families(self):
+        recipe = json.loads((ROOT / "measured.json").read_text())
+        expected = build(recipe)
+        removed = set()
+        for layout in expected["layouts"].values():
+            for node in descendants(layout["content"]):
+                props = node.get("props", {})
+                for key in list(props):
+                    if key.endswith("-font-family"):
+                        removed.add(key)
+                        del props[key]
+        self.assertTrue(removed)
+        self.assertEqual(build(dict(recipe, font_families="inherit")), expected)
+        self.assertEqual(build(dict(recipe, font_families="theme")), build(recipe))
+        with self.assertRaises(ValueError):
+            build(dict(recipe, font_families="Arial"))
+
     def test_article_typography_comes_from_its_editor(self):
         recipe = json.loads((ROOT/"responsive.json").read_text())
         article = recipe["regions"]["article"]["body"][0]

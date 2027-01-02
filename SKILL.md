@@ -50,6 +50,8 @@ Give each component a short descriptive name for Layers. These are the available
 
 ## Dynamic article typography
 
+Keep the measured font families as theme fallbacks. Use the top-level recipe option `"font_families": "inherit"` only when asked to omit component font families. Never bake a site's assigned fonts into the layout. In Studio and the reader, check the theme with both font settings on Default, a body family alone, a display family alone, and both set. Body alone covers headlines too. Display alone leaves theme body typography intact. Check navigation, cards, headlines and footer at each breakpoint. Keep all other styling unchanged.
+
 Use the native article block for story content. Keep the measured text sizes, weights, line spacing and column width. Leave font-family, color and hover-color off the article root and parts.articlecontent on every breakpoint. The editor controls the typeface and text color independently. Unassigned text inherits the destination site's typography. Keep separate title, author, date and navigation styles.
 
 Check a story with explicitly colored text, an inline link, mixed font families and an unformatted paragraph in Studio and on the static reader. Verify both a phone width and a desktop width. Arial Nova uses the installed face when available and falls back to Arial, Helvetica or the system sans serif.
