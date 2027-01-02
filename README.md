@@ -4,7 +4,9 @@ Turn a news website URL, screenshots or both into an editable Studio V6 theme. Y
 
 [Download the skill ZIP](https://github.com/sceiiya/news-theme-extractor-n/releases/latest/download/news-theme-extractor-n.zip) · [Download an example theme](https://github.com/sceiiya/news-theme-extractor-n/releases/latest/download/harbor-dispatch.v6.json) · [Read the skill](SKILL.md)
 
-## Templater 1.6.3
+## Templater 1.6.4
+
+Dynamic articles respect each story’s saved font family and text color. Unassigned text uses the receiving site's typography. The builder leaves those choices open at desktop, tablet and mobile widths while retaining the measured type size, spacing, column width and separate headline styling. Existing site copies pick up the reader change when republished. No theme reimport is required.
 
 Use `{"type":"logo"}` for the masthead. The builder upgrades older header name layers to the destination site logo, keeps the site name as a fallback and removes duplicate name labels. Footer text and links to other destinations stay intact.
 

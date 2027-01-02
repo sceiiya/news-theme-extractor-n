@@ -9,6 +9,21 @@ RECIPE = json.loads((ROOT / "recipe.json").read_text(encoding="utf-8"))
 
 
 class ThemeTests(unittest.TestCase):
+    def test_article_typography_comes_from_its_editor(self):
+        recipe = json.loads((ROOT/"responsive.json").read_text())
+        article = recipe["regions"]["article"]["body"][0]
+        styles = {"font-family":"mono", "color":"#f100ff", "hover-color":"#ffffff", "font-size":19}
+        devices = dict.fromkeys(("desktop","tablet","mobile"), styles)
+        article.update(devices)
+        article["parts"] = {"articlecontent":devices, "articletitle":devices}
+        props = build(recipe)["layouts"]["article"]["content"][0]["zones"]["body"][0]["props"]
+        for prefix in ("studio-", "studio-tablet-", "studio-mobile-"):
+            for key in ("font-family", "color", "hover-color"):
+                self.assertNotIn(prefix+key, props)
+                self.assertNotIn(prefix+"part-articlecontent-"+key, props)
+                self.assertEqual(props[prefix+"part-articletitle-"+key], styles[key])
+            self.assertEqual(props[prefix+"part-articlecontent-font-size"], "19")
+
     def test_ad_and_aside_options(self):
         recipe = json.loads((ROOT/"responsive.json").read_text())
         for enabled in (True, False):

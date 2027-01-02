@@ -553,6 +553,13 @@ def build(recipe):
                 require((part in PARTS or kind=="article" and part.startswith("article") and part[7:] in allowed)
                         and isinstance(styles,dict) and set(styles)<=set(DEVICES), "Unsupported component part "+part)
                 write_styles(props,styles,part)
+            if kind == "article":
+                # Keep the reference's geometry. Each destination article
+                # supplies its own text styles, with site typography as fallback.
+                for prefix in DEVICES.values():
+                    for part in ("", "part-articlecontent-"):
+                        for key in ("font-family", "color", "hover-color"):
+                            props.pop("studio-"+prefix+part+key, None)
             return block
 
         shared_regions = ("header","footer")
