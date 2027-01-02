@@ -48,6 +48,12 @@ Give each component a short descriptive name for Layers. These are the available
 - logo, navigation, search, letterbox, comments, article, title, content and links are native blocks. Use links in Contents and Sitemap, comments in article. Text takes element using the article sources on article pages and the public footer sources elsewhere. Use literal text for static labels.
 - Check that a saved import still has editable layers and meaningful names. Use Save & share to save a customized group to the library. Use independent copies unless the user explicitly wants linked updates.
 
+## Dynamic article typography
+
+Use the native article block for story content. Keep the measured text sizes, weights, line spacing and column width. Leave font-family, color and hover-color off the article root and parts.articlecontent on every breakpoint. The editor controls the typeface and text color independently. Unassigned text inherits the destination site's typography. Keep separate title, author, date and navigation styles.
+
+Check a story with explicitly colored text, an inline link, mixed font families and an unformatted paragraph in Studio and on the static reader. Verify both a phone width and a desktop width. Arial Nova uses the installed face when available and falls back to Arial, Helvetica or the system sans serif.
+
 ## Compose without defaults
 
 Set header to custom, provide both shared.header and shared.footer as arrays of blocks, and use coverage to mark **each** of home, article, section, tag, page, missing, toc, sitemap and magazine observed or inferred. Compose every regions.<slot>.body explicitly. Keep one article including content and the observed field order. Build conditional About, Contact and other groups with title and content in each. Use listing-title for a live section or tag name. Use links for real contents and sitemap destinations. An absent footer uses an empty array. Override a shared region per slot only when the reference differs. Inspect the last visible element, whitespace and footer links on every page. Use only observed roles. Navigation supports mode drawer, categories or pages. Use logo, search-link, date and copyright where measured. An enabled banner may use banner_position above or below. Site ad settings take precedence.
